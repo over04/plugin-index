@@ -9,11 +9,11 @@
       "name": "dsh-mobile-enhancements",
       "title": {
         "en": "DSH Mobile Enhancements",
-        "zh": "DSH 移动端优化"
+        "zh": "DSH 移动端增强"
       },
       "description": {
-        "en": "Open file menus, use terminal shortcuts, and keep your place while translating reasoning.",
-        "zh": "打开文件菜单、使用终端快捷键，翻译思考内容时保持阅读位置。"
+        "en": "Mobile enhancements",
+        "zh": "移动端增强"
       },
       "author": "over04",
       "repository": {
@@ -69,8 +69,8 @@
         "zh": "DSH 沙箱权限请求兼容"
       },
       "description": {
-        "en": "Avoid invalid escalation requests while retaining DSH sandbox and approvals.",
-        "zh": "减少无效的沙箱权限提升请求，保留 DSH 的沙箱限制和审批流程。"
+        "en": "Sandbox permission request compatibility",
+        "zh": "沙箱权限请求兼容"
       },
       "author": "over04",
       "repository": {
@@ -114,8 +114,8 @@
         "zh": "DSH 通用增强"
       },
       "description": {
-        "en": "Expand the conversation composer and use Enter for line breaks.",
-        "zh": "放大对话输入框，回车换行。"
+        "en": "General enhancements",
+        "zh": "通用增强"
       },
       "author": "over04",
       "repository": {
