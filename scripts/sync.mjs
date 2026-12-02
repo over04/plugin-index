@@ -10,6 +10,16 @@ const indexUrl = 'https://raw.githubusercontent.com/over04/plugin-index/main/dsh
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const oid = /^[a-f0-9]{40}$/;
 const tagPrefix = 'refs/tags/dsh-dist/v';
+const previewLimit = 3;
+const isPreview = version => semver.prerelease(version) !== null;
+
+// All stable releases remain listed. Only the newest three previews are
+// advertised; older Git tags are unaffected and can still be installed directly.
+function visibleVersions(versions) {
+  let previews = 0;
+  return [...versions].sort((a,b) => semver.rcompare(a.version,b.version))
+    .filter(row => !isPreview(row.version) || ++previews <= previewLimit);
+}
 
 function git(cwd, args) {
   const p = spawnSync('git', args, { cwd, encoding: 'utf8', timeout: 90000,
@@ -43,9 +53,9 @@ export function reconcile(plugin, entries, legacySeed) {
       existing.source.url !== v.source.url)) throw Error('Distribution version cannot be repointed: ' + v.version);
     if (!existing) versions.set(v.version, v);
   }
-  const sorted = [...versions.values()].sort((a,b) => semver.rcompare(a.version,b.version));
-  const stable = sorted.find(v => semver.prerelease(v.version) === null);
-  const preview = sorted.find(v => semver.prerelease(v.version) !== null &&
+  const sorted = visibleVersions(versions.values());
+  const stable = sorted.find(v => !isPreview(v.version));
+  const preview = sorted.find(v => isPreview(v.version) &&
     (!stable || semver.gt(v.version,stable.version)));
   const dist = { ...(stable ? { latest: stable.version } : {}), ...(preview ? { next: preview.version } : {}) };
   plugin.versions = sorted;
@@ -60,12 +70,17 @@ export function readDistribution(temp, url, source, known = []) {
   const cached = new Map(known.map(v => [v.version,v]));
   const out = [];
   let initialized = false;
+  // Check all known tags for retargeting before choosing what to display.
   for (const tag of tags) {
     const recorded = cached.get(tag.version);
+    if (recorded && (recorded.source.type !== 'git' || recorded.source.commit !== tag.commit)) {
+      throw Error('Distribution tag was changed after publication: '+tag.ref);
+    }
+  }
+  // Avoid refetching every retired preview on each scheduled sync.
+  for (const tag of visibleVersions(tags)) {
+    const recorded = cached.get(tag.version);
     if (recorded) {
-      if (recorded.source.type !== 'git' || recorded.source.commit !== tag.commit) {
-        throw Error('Distribution tag was changed after publication: '+tag.ref);
-      }
       out.push(recorded);
       continue;
     }

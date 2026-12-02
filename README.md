@@ -19,6 +19,6 @@ https://raw.githubusercontent.com/over04/plugin-index/main/dsh-index.json
 
 DSH 移动端插件的 `dev` 每次推送插件代码自动发预览版；`main` 合入插件代码自动发稳定版，稳定版本补丁位每次加一。预览编号和稳定编号写入独立分发提交，不修改源码分支的版本字段，也不创建 GitHub Release。
 
-此仓库的 Action 每 10 分钟同步各插件仓库的 `dsh-dist/v<版本>` 标签，也可手动运行。索引固定到完整提交。稳定版走 `latest`，预览版走 `next`；同一个 DSH profile 只安装其中一个版本，更新由使用者确认。
+此仓库的 Action 每 10 分钟同步各插件仓库的 `dsh-dist/v<版本>` 标签，也可手动运行。索引固定到完整提交。稳定版全部保留，最新稳定版走 `latest`；预览版仅列最近 3 个，领先于稳定版的最新预览走 `next`。更早的预览仍保留原仓库的 Git 标签；同一个 DSH profile 只安装其中一个版本，更新由使用者确认。
 
 其他平台的插件列在上面的目录，由各平台的安装方式管理。

@@ -26,6 +26,26 @@ test('stable replaces a completed preview series; higher preview remains separat
   assert.throws(() => reconcile(plugin,[build('0.1.2','b'.repeat(40))]),/repointed/);
 });
 
+test('only three newest previews remain visible while every stable version is preserved', () => {
+  const plugin = {versions:[]};
+  const published = [
+    '0.1.1','0.1.2','0.1.3','0.1.4','0.1.4-dev.9','0.1.5-dev.2',
+    '0.1.5-dev.11','0.1.5-dev.10','0.1.5-dev.3'
+  ].map(v => build(v));
+  reconcile(plugin,published);
+  assert.deepEqual(plugin.versions.map(v => v.version),[
+    '0.1.5-dev.11','0.1.5-dev.10','0.1.5-dev.3','0.1.4','0.1.3','0.1.2','0.1.1'
+  ]);
+  assert.deepEqual(plugin['dist-tags'],{latest:'0.1.4',next:'0.1.5-dev.11'});
+  reconcile(plugin,[build('0.1.5')]);
+  assert.deepEqual(plugin['dist-tags'],{latest:'0.1.5'});
+  assert.equal(plugin.versions.length,8);
+  reconcile(plugin,[build('0.1.6-dev.1')]);
+  assert.deepEqual(plugin['dist-tags'],{latest:'0.1.5',next:'0.1.6-dev.1'});
+  assert.deepEqual(plugin.versions.filter(v => v.version.includes('-')).map(v => v.version),
+    ['0.1.6-dev.1','0.1.5-dev.11','0.1.5-dev.10']);
+});
+
 test('only semver tags in the trusted distribution namespace are accepted', () => {
   const hash = 'a'.repeat(40);
   assert.equal(parseTags(hash+'\trefs/tags/other/v0.1.0').length,0);
@@ -48,4 +68,27 @@ test('real Git tag is read and its manifest version is verified', t => {
   assert.equal(versions[0].source.commit,git('rev-parse','HEAD'));
   git('tag','dsh-dist/v0.1.1-dev.2');
   assert.throws(() => readDistribution(scratch,repo,source,versions),/manifest disagree/);
+});
+
+test('sync reads only retained preview objects and still checks previously indexed Git tags', t => {
+  const root = mkdtempSync(join(tmpdir(),'over04-index-retention-'));
+  t.after(() => rmSync(root,{recursive:true,force:true}));
+  const repo = join(root,'source'), scratch = join(root,'consumer');
+  mkdirSync(repo); mkdirSync(scratch);
+  const git = (...args) => execFileSync('git',['-c','user.name=Tester','-c','user.email=test@example.invalid',
+    ...args],{cwd:repo,stdio:'pipe',encoding:'utf8'}).trim();
+  const publish = (version, manifestVersion = version) => {
+    writeFileSync(join(repo,'package.json'),JSON.stringify({name:'fixture',version:manifestVersion,
+      engines:{dsh:'>=0.2.0-0'},dsh:{bundle:{patch:'./cordis.patch.yml'}}}));
+    git('add','.'); git('commit','-qm',version); git('tag','dsh-dist/v'+version);
+  };
+  git('init','-q');
+  publish('0.1.1-dev.1','0.1.0'); // retired preview objects need not be downloaded
+  for (const version of ['0.1.1-dev.2','0.1.1-dev.3','0.1.1','0.1.2-dev.1']) publish(version);
+  const source={name:'fixture',repository:'over04/fixture'};
+  const result = readDistribution(scratch,repo,source);
+  assert.deepEqual(result.map(v => v.version),['0.1.2-dev.1','0.1.1','0.1.1-dev.3','0.1.1-dev.2']);
+  publish('0.1.2-dev.2');
+  git('tag','-f','dsh-dist/v0.1.1-dev.2'); // now outside the window, but known from the previous index
+  assert.throws(() => readDistribution(scratch,repo,source,result),/tag was changed/);
 });
