@@ -2,6 +2,7 @@
 
 - [DSH 移动端优化](https://github.com/over04/dsh-mobile-enhancements)
 - [DSH 沙箱权限请求兼容](https://github.com/over04/dsh-sandbox-escalation-fix)
+- [DSH 通用增强](https://github.com/over04/dsh-general-enhancements)
 - 索引地址（DSH「插件 → 发现 → 管理索引源」）：
 
 ```text
@@ -37,4 +38,4 @@ flowchart TD
 }
 ```
 
-3. **自动同步配置**：在**新插件仓库**的 Actions Repository secrets 中添加 `DSH_INDEX_SYNC_TOKEN`，令牌只授权 `over04/plugin-index` 的 **Actions: Read and write**。发布成功后自动触发索引同步，定时同步作为备用机制。手动运行 **Publish DSH distribution**，可验证索引仓库的 **Sync DSH plugin index** 是否被触发。
+3. **实时同步（必配）**：在每个新插件仓库的 Actions Repository secrets 中添加 `DSH_INDEX_SYNC_TOKEN`，令牌只授权 `over04/plugin-index` 的 **Actions: Read and write**。发布成功后立即触发索引同步；定时同步只用于补偿失败。手动运行 **Publish DSH distribution**，可验证索引仓库的 **Sync DSH plugin index** 是否被触发。
