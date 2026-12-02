@@ -1,6 +1,7 @@
 # DSH 插件索引
 
 - [DSH 移动端优化](https://github.com/over04/dsh-mobile-enhancements)
+- [DSH 沙箱权限请求兼容](https://github.com/over04/dsh-sandbox-escalation-fix)
 - 索引地址（DSH「插件 → 发现 → 管理索引源」）：
 
 ```text
