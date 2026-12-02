@@ -12,8 +12,8 @@
         "zh": "DSH 移动端优化"
       },
       "description": {
-        "en": "Native file menus and mobile terminal input",
-        "zh": "移动端文件菜单和终端输入"
+        "en": "Open file menus, use terminal shortcuts, and keep your place while translating reasoning.",
+        "zh": "打开文件菜单、使用终端快捷键，翻译思考内容时保持阅读位置。"
       },
       "author": "over04",
       "repository": {
@@ -59,7 +59,8 @@
             "dsh": ">=0.2.0-0 <0.3.0-0"
           }
         }
-      ]
+      ],
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyMDQ3NjMiLz4KICA8cmVjdCB4PSIxOSIgeT0iMTAiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0NCIgcng9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YxZjhmZiIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KICA8cGF0aCBkPSJNMjggMTd2MjVtLTIgNWgxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjFmOGZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0ibTMzIDIzIDUgNC01IDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5ZTdlNiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg=="
     }
   ]
 }
