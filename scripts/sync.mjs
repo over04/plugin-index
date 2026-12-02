@@ -113,6 +113,10 @@ export function sync() {
       if (!entries.length) continue;
       const plugin = existing ?? { name:source.name,title:source.title,description:source.description,
         author:'over04',repository:{url},versions:[] };
+      plugin.title = source.title;
+      plugin.description = source.description;
+      if (source.icon) plugin.icon = source.icon;
+      else delete plugin.icon;
       reconcile(plugin,entries,source.legacySeed);
       if (!existing) index.plugins.push(plugin);
       console.log('Indexed',source.name,JSON.stringify(plugin['dist-tags']));
