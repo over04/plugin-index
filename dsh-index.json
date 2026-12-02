@@ -104,7 +104,8 @@
       ],
       "dist-tags": {
         "latest": "0.2.1"
-      }
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiM1MTM1NzgiLz48cGF0aCBkPSJtMzIgMTAgMTcgN3YxNGMwIDEwLTYgMTctMTcgMjMtMTEtNi0xNy0xMy0xNy0yM1YxN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y5ZjBmZiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJtMjQgMzIgNSA1IDExLTEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2JjZmYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+"
     },
     {
       "name": "dsh-general-enhancements",
@@ -122,12 +123,12 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1796223299,
+          "version": "0.1.0-dev.1",
+          "publishTimestamp": 1796223652,
           "source": {
             "type": "git",
             "url": "https://github.com/over04/dsh-general-enhancements",
-            "commit": "1bd8bde51c083492958859db96384ae1e0736471"
+            "commit": "e1aee12fbf5c42a8d1e6799d59af332bb3176bcc"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0"
@@ -135,8 +136,9 @@
         }
       ],
       "dist-tags": {
-        "latest": "0.1.0"
-      }
+        "next": "0.1.0-dev.1"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTU5NGUiLz48cmVjdCB4PSIxMCIgeT0iMTQiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzNyIgcng9IjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4ZmZmNiIgc3Ryb2tlLXdpZHRoPSIzLjUiLz48cGF0aCBkPSJNMTkgMzloMjZNMTkgMzFoMTdNMzkgMjRoN3Y3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlOGZmZjYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJtMzcgMzMgOC04IiBzdHJva2U9IiNiNGYzY2UiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="
     }
   ]
 }
