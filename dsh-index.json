@@ -105,6 +105,38 @@
       "dist-tags": {
         "latest": "0.2.1"
       }
+    },
+    {
+      "name": "dsh-general-enhancements",
+      "title": {
+        "en": "DSH General Enhancements",
+        "zh": "DSH 通用增强"
+      },
+      "description": {
+        "en": "Expand the conversation composer and use Enter for line breaks.",
+        "zh": "放大对话输入框，回车换行。"
+      },
+      "author": "over04",
+      "repository": {
+        "url": "https://github.com/over04/dsh-general-enhancements"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796223299,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "1bd8bde51c083492958859db96384ae1e0736471"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        }
+      ],
+      "dist-tags": {
+        "latest": "0.1.0"
+      }
     }
   ]
 }
