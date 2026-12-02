@@ -1,21 +1,51 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { accept } from './sync.mjs';
-const seed = () => ({ 'dist-tags': { latest: '0.1.0' }, versions: [{version:'0.1.0',source:{commit:'original'}}] });
-const entry = version => ({version,source:{commit:'new'}});
-test('same version and rollback do not repoint the install commit', () => {
-  const p=seed();
-  assert.equal(accept(p,'latest',entry('0.1.0')),false);
-  assert.equal(accept(p,'latest',entry('0.0.9')),false);
-  assert.equal(p.versions[0].source.commit,'original');
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {parseTags,reconcile,readDistribution} from './sync.mjs';
+
+const build = (version, commit = 'a'.repeat(40)) => ({
+  version, source: { type:'git',url:'https://github.com/over04/fixture',commit }
 });
-test('preview and stable share index, not the recommended version', () => {
-  const p=seed();
-  assert.equal(accept(p,'next',entry('0.1.1-dev.1')),true);
-  assert.deepEqual(p['dist-tags'],{latest:'0.1.0',next:'0.1.1-dev.1'});
-  assert.equal(accept(p,'latest',entry('0.1.1-dev.2')),false);
-  assert.equal(accept(p,'next',entry('0.1.1')),false);
-  assert.equal(accept(p,'latest',entry('0.1.1')),true);
-  assert.deepEqual(p['dist-tags'],{latest:'0.1.1'});
-  assert.equal(p.versions.length,3);
+
+test('a preview without stable drops legacy seed and only exposes next', () => {
+  const packageView = { 'dist-tags': { latest:'0.1.0' }, versions:[build('0.1.0','seed')] };
+  assert.equal(reconcile(packageView,[build('0.1.1-dev.1')],'seed'),true);
+  assert.deepEqual(packageView['dist-tags'],{next:'0.1.1-dev.1'});
+  assert.deepEqual(packageView.versions.map(v => v.version),['0.1.1-dev.1']);
+});
+
+test('stable replaces a completed preview series; higher preview remains separate', () => {
+  const plugin = {versions:[]};
+  reconcile(plugin,[build('0.1.1-dev.2'),build('0.1.1'),build('0.1.2-dev.1')]);
+  assert.deepEqual(plugin['dist-tags'],{latest:'0.1.1',next:'0.1.2-dev.1'});
+  reconcile(plugin,[build('0.1.2')]);
+  assert.deepEqual(plugin['dist-tags'],{latest:'0.1.2'});
+  assert.throws(() => reconcile(plugin,[build('0.1.2','b'.repeat(40))]),/repointed/);
+});
+
+test('only semver tags in the trusted distribution namespace are accepted', () => {
+  const hash = 'a'.repeat(40);
+  assert.equal(parseTags(hash+'\trefs/tags/other/v0.1.0').length,0);
+  assert.equal(parseTags(hash+'\trefs/tags/dsh-dist/v0.1.1-dev.1')[0].version,'0.1.1-dev.1');
+  assert.throws(() => parseTags(hash+'\trefs/tags/dsh-dist/vfoo'),/Invalid distribution tag/);
+});
+
+test('real Git tag is read and its manifest version is verified', t => {
+  const dir = mkdtempSync(join(tmpdir(),'over04-index-test-'));
+  t.after(() => rmSync(dir,{recursive:true,force:true}));
+  const repo = join(dir,'source'); const scratch = join(dir,'consumer');
+  mkdirSync(repo); mkdirSync(scratch);
+  const git = (...args) => execFileSync('git',['-c','user.name=Tester','-c','user.email=test@example.invalid',...args],{cwd:repo,stdio:'pipe',encoding:'utf8'}).trim();
+  git('init','-q');
+  writeFileSync(join(repo,'package.json'),JSON.stringify({name:'fixture',version:'0.1.1-dev.1',
+    engines:{dsh:'>=0.2.0-0'},dsh:{bundle:{patch:'./cordis.patch.yml'}}}));
+  git('add','.'); git('commit','-qm','fixture'); git('tag','dsh-dist/v0.1.1-dev.1');
+  const source={name:'fixture',repository:'over04/fixture'};
+  const versions=readDistribution(scratch,repo,source);
+  assert.equal(versions[0].source.commit,git('rev-parse','HEAD'));
+  git('tag','dsh-dist/v0.1.1-dev.2');
+  assert.throws(() => readDistribution(scratch,repo,source,versions),/manifest disagree/);
 });

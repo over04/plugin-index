@@ -2,6 +2,8 @@
   {
     "name": "dsh-mobile-enhancements",
     "repository": "over04/dsh-mobile-enhancements",
-    "channels": { "latest": "main", "next": "dev-rebuild" }
+    "title": { "en": "DSH Mobile Enhancements", "zh": "DSH 移动端优化" },
+    "description": { "en": "Native file menus and mobile terminal input", "zh": "移动端文件菜单和终端输入" },
+    "legacySeed": "ae36ae6774ee8be47b308d3d1686176ca3d332db"
   }
 ]

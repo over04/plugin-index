@@ -7,89 +7,110 @@ import semver from 'semver';
 import { parseMarketIndex } from '@deepseek-ai/dsh-plugin-market-index';
 
 const indexUrl = 'https://raw.githubusercontent.com/over04/plugin-index/main/dsh-index.json';
-const read = path => JSON.parse(readFileSync(path, 'utf8'));
+const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const oid = /^[a-f0-9]{40}$/;
-const namePattern = /^[a-z0-9._-]+$/;
-const branchPattern = /^[A-Za-z0-9][A-Za-z0-9_./-]*$/;
+const tagPrefix = 'refs/tags/dsh-dist/v';
 
-export function accept(plugin, channel, candidate) {
-  if (!candidate) return false;
-  const { version } = candidate;
-  if (!semver.valid(version) || Boolean(semver.prerelease(version)) !== (channel === 'next')) return false;
-  if (plugin.versions.some(v => semver.eq(v.version, version))) return false;
-  const current = plugin['dist-tags']?.[channel];
-  const stable = plugin['dist-tags']?.latest;
-  if (current && !semver.gt(version, current)) return false;
-  if (channel === 'next' && stable && !semver.gt(version, stable)) return false;
-  plugin.versions.push(candidate);
-  plugin.versions.sort((a,b) => semver.rcompare(a.version,b.version));
-  (plugin['dist-tags'] ??= {})[channel] = version;
-  if (channel === 'latest' && plugin['dist-tags'].next && !semver.gt(plugin['dist-tags'].next, version)) {
-    delete plugin['dist-tags'].next;
-  }
-  return true;
-}
-
-function git(cwd, args, optional = false) {
+function git(cwd, args) {
   const p = spawnSync('git', args, { cwd, encoding: 'utf8', timeout: 90000,
     env: { ...process.env, GIT_TERMINAL_PROMPT: '0' }, maxBuffer: 2 * 1024 * 1024 });
   if (p.status === 0) return p.stdout.trim();
-  if (optional && p.status === 128 &&
-    /does not exist in|exists on disk, but not in/i.test(p.stderr ?? '')) return null;
   throw new Error('git ' + args[0] + ' failed: ' + (p.stderr?.trim() || p.error?.message || p.status));
 }
 
-function at(cwd, sha) {
-  const raw = git(cwd, ['show', sha + ':package.json'], true);
-  return raw === null ? null : JSON.parse(raw);
+export function parseTags(output) {
+  const rows = [];
+  for (const line of output.split('\n')) {
+    const [commit, ref] = line.trim().split(/\s+/);
+    if (!ref?.startsWith(tagPrefix)) continue;
+    const version = ref.slice(tagPrefix.length);
+    if (!oid.test(commit) || semver.valid(version) !== version || version.includes('+')) {
+      throw Error('Invalid distribution tag: ' + ref);
+    }
+    rows.push({ commit, ref, version });
+  }
+  return rows.sort((a,b) => semver.compare(a.version,b.version));
 }
 
-function readBranch(root, source, channel, branch, current) {
-  if (!/^over04\/[A-Za-z0-9_.-]+$/.test(source.repository) || !namePattern.test(source.name) ||
-    !branchPattern.test(branch) || branch.includes('..')) throw Error('Invalid source repository or branch');
-  const domain = 'https://github.com/' + source.repository;
-  const checkout = mkdtempSync(join(root, 'plugin-'));
-  git(root, ['clone', '--quiet', '--no-checkout', '--filter=blob:none', '--single-branch', '--branch', branch, domain + '.git', checkout]);
-  const head = git(checkout, ['rev-parse', 'HEAD']);
-  const manifest = at(checkout, head);
-  if (!manifest || manifest.name !== source.name || !semver.valid(manifest.version) ||
-    Boolean(semver.prerelease(manifest.version)) !== (channel === 'next') ||
-    (current && !semver.gt(manifest.version, current))) return null;
+export function reconcile(plugin, entries, legacySeed) {
+  if (entries.length === 0) return false;
+  const versions = new Map(plugin.versions
+    .filter(v => v.source.type !== 'git' || v.source.commit !== legacySeed)
+    .map(v => [v.version, v]));
+  for (const v of entries) {
+    const existing = versions.get(v.version);
+    if (existing && (existing.source.type !== 'git' || existing.source.commit !== v.source.commit ||
+      existing.source.url !== v.source.url)) throw Error('Distribution version cannot be repointed: ' + v.version);
+    if (!existing) versions.set(v.version, v);
+  }
+  const sorted = [...versions.values()].sort((a,b) => semver.rcompare(a.version,b.version));
+  const stable = sorted.find(v => semver.prerelease(v.version) === null);
+  const preview = sorted.find(v => semver.prerelease(v.version) !== null &&
+    (!stable || semver.gt(v.version,stable.version)));
+  const dist = { ...(stable ? { latest: stable.version } : {}), ...(preview ? { next: preview.version } : {}) };
+  plugin.versions = sorted;
+  plugin['dist-tags'] = dist;
+  return true;
+}
 
-  // Pin the first commit carrying this version, not a later same-version code change.
-  const history = git(checkout, ['log', '--first-parent', '--format=%H', 'HEAD', '--', 'package.json']).split('\n');
-  let commit = head;
-  for (const sha of history) {
-    if (!oid.test(sha) || at(checkout, sha)?.version !== manifest.version) break;
-    commit = sha;
+// Fetch public Git objects and inspect the JSON as data. No plugin code is run by the index.
+export function readDistribution(temp, url, source, known = []) {
+  const tags = parseTags(git(temp, ['ls-remote','--tags','--refs',url,tagPrefix + '*']));
+  if (!tags.length) return [];
+  const cached = new Map(known.map(v => [v.version,v]));
+  const out = [];
+  let initialized = false;
+  for (const tag of tags) {
+    const recorded = cached.get(tag.version);
+    if (recorded) {
+      if (recorded.source.type !== 'git' || recorded.source.commit !== tag.commit) {
+        throw Error('Distribution tag was changed after publication: '+tag.ref);
+      }
+      out.push(recorded);
+      continue;
+    }
+    if (!initialized) {
+      git(temp,['init','-q']);
+      initialized = true;
+    }
+    git(temp,['fetch','--quiet','--no-tags','--depth=1',url,tag.ref]);
+    const commit = git(temp,['rev-parse','FETCH_HEAD^{commit}']);
+    if (commit !== tag.commit) throw Error('Tag moved or is not a lightweight commit tag: '+tag.ref);
+    const manifest = JSON.parse(git(temp,['show',commit+':package.json']));
+    if (manifest.name !== source.name || manifest.version !== tag.version || !manifest.dsh?.bundle ||
+      typeof manifest.engines?.dsh !== 'string' || !semver.validRange(manifest.engines.dsh)) {
+      throw Error('Distribution tag and DSH package manifest disagree: '+tag.ref);
+    }
+    out.push({ version: tag.version, publishTimestamp: Number(git(temp,['show','-s','--format=%ct',commit])),
+      source: { type:'git',url:'https://github.com/'+source.repository,commit:tag.commit },
+      engines: { dsh:manifest.engines.dsh } });
   }
-  const pinned = at(checkout, commit);
-  if (pinned?.name !== source.name || !pinned.dsh?.bundle || !semver.validRange(pinned.engines?.dsh ?? 'not-a-range')) {
-    throw Error('The version commit is not a valid DSH bundle: ' + source.name + ' ' + commit);
-  }
-  return { version: pinned.version, publishTimestamp: Number(git(checkout, ['show', '-s', '--format=%ct', commit])),
-    source: { type: 'git', url: domain, commit }, engines: { dsh: pinned.engines.dsh } };
+  return out;
 }
 
 export function sync() {
   const index = read('dsh-index.json');
   const sources = read('sources.json');
-  parseMarketIndex(index, indexUrl);
-  const root = mkdtempSync(join(tmpdir(), 'over04-plugin-index-'));
+  parseMarketIndex(index,indexUrl);
+  const temp = mkdtempSync(join(tmpdir(),'over04-plugin-index-'));
   try {
     for (const source of sources) {
-      const plugin = index.plugins.find(p => p.name === source.name);
-      if (!plugin) throw Error('Add the plugin’s initial verified version to the index first: ' + source.name);
-      for (const channel of ['latest', 'next']) {
-        const branch = source.channels[channel];
-        if (!branch) continue;
-        const candidate = readBranch(root, source, channel, branch, plugin['dist-tags']?.[channel]);
-        if (accept(plugin,channel,candidate)) console.log('Indexed', plugin.name, channel, candidate.version, candidate.source.commit);
+      if (!/^over04\/[A-Za-z0-9_.-]+$/.test(source.repository) || !/^[a-z0-9._-]+$/.test(source.name)) {
+        throw Error('Invalid published source');
       }
+      const existing = index.plugins.find(plugin => plugin.name === source.name);
+      const url = 'https://github.com/'+source.repository;
+      const entries = readDistribution(mkdtempSync(join(temp,'plugin-')),url+'.git',source,existing?.versions);
+      if (!entries.length) continue;
+      const plugin = existing ?? { name:source.name,title:source.title,description:source.description,
+        author:'over04',repository:{url},versions:[] };
+      reconcile(plugin,entries,source.legacySeed);
+      if (!existing) index.plugins.push(plugin);
+      console.log('Indexed',source.name,JSON.stringify(plugin['dist-tags']));
     }
-    parseMarketIndex(index, indexUrl);
-    if (!process.argv.includes('--dry-run')) writeFileSync('dsh-index.json', JSON.stringify(index,null,2) + '\n');
+    parseMarketIndex(index,indexUrl);
+    if (!process.argv.includes('--dry-run')) writeFileSync('dsh-index.json',JSON.stringify(index,null,2)+'\n');
     console.log('DSH index validated.');
-  } finally { rmSync(root, { recursive: true, force: true }); }
+  } finally { rmSync(temp,{recursive:true,force:true}); }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) sync();
