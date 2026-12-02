@@ -24,8 +24,8 @@ flowchart TD
 
 ## 接入新插件
 
-1. **先发布一版。** 新插件用 `over04` 名下的公开仓库。参考现有的[发布脚本](https://github.com/over04/dsh-mobile-enhancements/blob/dev/scripts/publish-dsh.mjs)和 [Actions 工作流](https://github.com/over04/dsh-mobile-enhancements/blob/dev/.github/workflows/publish-dsh.yml)，把脚本里的 `START_DEV` 换成新仓库 `dev` 上的发布起点，并按需调整版本基线。确认首个待发布的代码提交在起点之后。发布后检查 `dist/dsh-distributions.json` 已记录版本和完整提交哈希；该提交里的 `package.json` 要有匹配的包名和版本，以及 `dsh.bundle`、`engines.dsh`。
-2. **登记到索引。** 在 [`sources.json`](sources.json) 数组里新增一项，提交到这个仓库的 `main`。可选填 `icon`。索引 Action 会自动生成 `dsh-index.json`，成功后在 DSH「发现」刷新即可。
+1. **首次发布**：新插件须使用 `over04` 名下的公开仓库。参考现有的[发布脚本](https://github.com/over04/dsh-mobile-enhancements/blob/dev/scripts/publish-dsh.mjs)和 [Actions 工作流](https://github.com/over04/dsh-mobile-enhancements/blob/dev/.github/workflows/publish-dsh.yml)，将 `START_DEV` 设置为新仓库 `dev` 分支上的发布起点，并按需调整版本基线。确认首个待发布的代码提交在起点之后。发布后检查 `dist/dsh-distributions.json` 已记录版本和完整提交哈希；该提交里的 `package.json` 要有匹配的包名和版本，以及 `dsh.bundle`、`engines.dsh`。
+2. **索引配置**：在 [`sources.json`](sources.json) 数组里新增一项，提交到这个仓库的 `main`。`icon` 为可选字段。索引工作流会生成 `dsh-index.json`。同步成功后，在 DSH「发现」中刷新索引。
 
 ```json
 {
@@ -36,4 +36,4 @@ flowchart TD
 }
 ```
 
-3. **接上自动更新。** 在**新插件仓库**的 Actions Repository secrets 中添加 `DSH_INDEX_SYNC_TOKEN`，令牌只授权 `over04/plugin-index` 的 **Actions: Read and write**。之后发版会立即触发同步，定时同步照常兜底。可手动运行一次 **Publish DSH distribution**，确认索引仓库的 **Sync DSH plugin index** 随即启动。
+3. **自动同步配置**：在**新插件仓库**的 Actions Repository secrets 中添加 `DSH_INDEX_SYNC_TOKEN`，令牌只授权 `over04/plugin-index` 的 **Actions: Read and write**。发布成功后自动触发索引同步，定时同步作为备用机制。手动运行 **Publish DSH distribution**，可验证索引仓库的 **Sync DSH plugin index** 是否被触发。
