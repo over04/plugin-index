@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {parseTags,reconcile,readDistribution} from './sync.mjs';
+import {parseCatalog,reconcile,readDistribution} from './sync.mjs';
 
 const build = (version, commit = 'a'.repeat(40)) => ({
   version, source: { type:'git',url:'https://github.com/over04/fixture',commit }
@@ -46,49 +46,48 @@ test('only three newest previews remain visible while every stable version is pr
     ['0.1.6-dev.1','0.1.5-dev.11','0.1.5-dev.10']);
 });
 
-test('only semver tags in the trusted distribution namespace are accepted', () => {
-  const hash = 'a'.repeat(40);
-  assert.equal(parseTags(hash+'\trefs/tags/other/v0.1.0').length,0);
-  assert.equal(parseTags(hash+'\trefs/tags/dsh-dist/v0.1.1-dev.1')[0].version,'0.1.1-dev.1');
-  assert.throws(() => parseTags(hash+'\trefs/tags/dsh-dist/vfoo'),/Invalid distribution tag/);
+const catalog = releases => JSON.stringify({format:1,releases});
+
+test('catalog validates both commit hashes and rejects duplicate versions', () => {
+  const entry = {version:'0.1.1-dev.1',commit:'a'.repeat(40),source:'b'.repeat(40)};
+  assert.deepEqual(parseCatalog(catalog([entry])),[entry]);
+  assert.throws(() => parseCatalog(catalog([entry,entry])),/duplicate/);
+  assert.throws(() => parseCatalog(catalog([{...entry,commit:'HEAD'}])),/Invalid/);
 });
 
-test('real Git tag is read and its manifest version is verified', t => {
+test('loads a tagless release branch, retains three previews and rejects reassigned hashes', t => {
   const dir = mkdtempSync(join(tmpdir(),'over04-index-test-'));
   t.after(() => rmSync(dir,{recursive:true,force:true}));
-  const repo = join(dir,'source'); const scratch = join(dir,'consumer');
-  mkdirSync(repo); mkdirSync(scratch);
-  const git = (...args) => execFileSync('git',['-c','user.name=Tester','-c','user.email=test@example.invalid',...args],{cwd:repo,stdio:'pipe',encoding:'utf8'}).trim();
-  git('init','-q');
-  writeFileSync(join(repo,'package.json'),JSON.stringify({name:'fixture',version:'0.1.1-dev.1',
-    engines:{dsh:'>=0.2.0-0'},dsh:{bundle:{patch:'./cordis.patch.yml'}}}));
-  git('add','.'); git('commit','-qm','fixture'); git('tag','dsh-dist/v0.1.1-dev.1');
-  const source={name:'fixture',repository:'over04/fixture'};
-  const versions=readDistribution(scratch,repo,source);
-  assert.equal(versions[0].source.commit,git('rev-parse','HEAD'));
-  git('tag','dsh-dist/v0.1.1-dev.2');
-  assert.throws(() => readDistribution(scratch,repo,source,versions),/manifest disagree/);
-});
-
-test('sync reads only retained preview objects and still checks previously indexed Git tags', t => {
-  const root = mkdtempSync(join(tmpdir(),'over04-index-retention-'));
-  t.after(() => rmSync(root,{recursive:true,force:true}));
-  const repo = join(root,'source'), scratch = join(root,'consumer');
+  const repo = join(dir,'source'), scratch = join(dir,'consumer');
   mkdirSync(repo); mkdirSync(scratch);
   const git = (...args) => execFileSync('git',['-c','user.name=Tester','-c','user.email=test@example.invalid',
     ...args],{cwd:repo,stdio:'pipe',encoding:'utf8'}).trim();
-  const publish = (version, manifestVersion = version) => {
+  git('init','-q','-b','dist');
+  writeFileSync(join(repo,'README.md'),'source');
+  git('add','.'); git('commit','-qm','source');
+  const parent = git('rev-parse','HEAD');
+  const records = [];
+  const add = (version, manifestVersion = version) => {
     writeFileSync(join(repo,'package.json'),JSON.stringify({name:'fixture',version:manifestVersion,
       engines:{dsh:'>=0.2.0-0'},dsh:{bundle:{patch:'./cordis.patch.yml'}}}));
-    git('add','.'); git('commit','-qm',version); git('tag','dsh-dist/v'+version);
+    git('add','.'); git('commit','-qm',version);
+    records.push({version,commit:git('rev-parse','HEAD'),source:parent});
   };
-  git('init','-q');
-  publish('0.1.1-dev.1','0.1.0'); // retired preview objects need not be downloaded
-  for (const version of ['0.1.1-dev.2','0.1.1-dev.3','0.1.1','0.1.2-dev.1']) publish(version);
-  const source={name:'fixture',repository:'over04/fixture'};
+  const save = () => {
+    writeFileSync(join(repo,'dsh-distributions.json'),catalog(records));
+    git('add','.'); git('commit','-qm','catalog');
+  };
+  add('0.1.1-dev.1','0.1.0');
+  for (const version of ['0.1.1-dev.2','0.1.1-dev.3','0.1.1','0.1.2-dev.1']) add(version);
+  save();
+  const source = {name:'fixture',repository:'over04/fixture'};
   const result = readDistribution(scratch,repo,source);
   assert.deepEqual(result.map(v => v.version),['0.1.2-dev.1','0.1.1','0.1.1-dev.3','0.1.1-dev.2']);
-  publish('0.1.2-dev.2');
-  git('tag','-f','dsh-dist/v0.1.1-dev.2'); // now outside the window, but known from the previous index
-  assert.throws(() => readDistribution(scratch,repo,source,result),/tag was changed/);
+  assert.equal(git('tag','--list'),'');
+  add('0.1.2-dev.2','wrong');
+  save();
+  assert.throws(() => readDistribution(scratch,repo,source,result),/manifest disagree/);
+  records.at(-1).version = '0.1.1-dev.2';
+  records.splice(1,1); save();
+  assert.throws(() => readDistribution(scratch,repo,source,result),/cannot be repointed/);
 });

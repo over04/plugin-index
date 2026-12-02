@@ -9,7 +9,7 @@ import { parseMarketIndex } from '@deepseek-ai/dsh-plugin-market-index';
 const indexUrl = 'https://raw.githubusercontent.com/over04/plugin-index/main/dsh-index.json';
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const oid = /^[a-f0-9]{40}$/;
-const tagPrefix = 'refs/tags/dsh-dist/v';
+const catalogRef = 'refs/heads/dist';
 const previewLimit = 3;
 const isPreview = version => semver.prerelease(version) !== null;
 
@@ -28,18 +28,18 @@ function git(cwd, args) {
   throw new Error('git ' + args[0] + ' failed: ' + (p.stderr?.trim() || p.error?.message || p.status));
 }
 
-export function parseTags(output) {
-  const rows = [];
-  for (const line of output.split('\n')) {
-    const [commit, ref] = line.trim().split(/\s+/);
-    if (!ref?.startsWith(tagPrefix)) continue;
-    const version = ref.slice(tagPrefix.length);
-    if (!oid.test(commit) || semver.valid(version) !== version || version.includes('+')) {
-      throw Error('Invalid distribution tag: ' + ref);
+export function parseCatalog(content) {
+  const data = JSON.parse(content);
+  if (data.format !== 1 || !Array.isArray(data.releases)) throw Error('Invalid distribution catalog');
+  const seen = new Set();
+  return data.releases.map(row => {
+    if (typeof row?.version !== 'string' || !oid.test(row.commit) || !oid.test(row.source) ||
+      semver.valid(row.version) !== row.version || row.version.includes('+') || seen.has(row.version)) {
+      throw Error('Invalid or duplicate distribution version: ' + row?.version);
     }
-    rows.push({ commit, ref, version });
-  }
-  return rows.sort((a,b) => semver.compare(a.version,b.version));
+    seen.add(row.version);
+    return row;
+  });
 }
 
 export function reconcile(plugin, entries, legacySeed) {
@@ -65,39 +65,33 @@ export function reconcile(plugin, entries, legacySeed) {
 
 // Fetch public Git objects and inspect the JSON as data. No plugin code is run by the index.
 export function readDistribution(temp, url, source, known = []) {
-  const tags = parseTags(git(temp, ['ls-remote','--tags','--refs',url,tagPrefix + '*']));
-  if (!tags.length) return [];
+  git(temp,['init','-q']);
+  git(temp,['fetch','--quiet','--no-tags','--depth=1',url,catalogRef]);
+  const entries = parseCatalog(git(temp,['show','FETCH_HEAD:dsh-distributions.json']));
   const cached = new Map(known.map(v => [v.version,v]));
   const out = [];
-  let initialized = false;
-  // Check all known tags for retargeting before choosing what to display.
-  for (const tag of tags) {
-    const recorded = cached.get(tag.version);
-    if (recorded && (recorded.source.type !== 'git' || recorded.source.commit !== tag.commit)) {
-      throw Error('Distribution tag was changed after publication: '+tag.ref);
+  for (const row of entries) {
+    const old = cached.get(row.version);
+    if (old && (old.source.type !== 'git' || old.source.commit !== row.commit)) {
+      throw Error('Distribution cannot be repointed: '+row.version);
     }
   }
-  // Avoid refetching every retired preview on each scheduled sync.
-  for (const tag of visibleVersions(tags)) {
-    const recorded = cached.get(tag.version);
-    if (recorded) {
-      out.push(recorded);
+  for (const row of visibleVersions(entries)) {
+    const old = cached.get(row.version);
+    if (old) {
+      out.push(old);
       continue;
     }
-    if (!initialized) {
-      git(temp,['init','-q']);
-      initialized = true;
-    }
-    git(temp,['fetch','--quiet','--no-tags','--depth=1',url,tag.ref]);
+    git(temp,['fetch','--quiet','--no-tags','--depth=1',url,row.commit]);
     const commit = git(temp,['rev-parse','FETCH_HEAD^{commit}']);
-    if (commit !== tag.commit) throw Error('Tag moved or is not a lightweight commit tag: '+tag.ref);
+    if (commit !== row.commit) throw Error('Distribution commit mismatch: '+row.version);
     const manifest = JSON.parse(git(temp,['show',commit+':package.json']));
-    if (manifest.name !== source.name || manifest.version !== tag.version || !manifest.dsh?.bundle ||
+    if (manifest.name !== source.name || manifest.version !== row.version || !manifest.dsh?.bundle ||
       typeof manifest.engines?.dsh !== 'string' || !semver.validRange(manifest.engines.dsh)) {
-      throw Error('Distribution tag and DSH package manifest disagree: '+tag.ref);
+      throw Error('Distribution and DSH package manifest disagree: '+row.version);
     }
-    out.push({ version: tag.version, publishTimestamp: Number(git(temp,['show','-s','--format=%ct',commit])),
-      source: { type:'git',url:'https://github.com/'+source.repository,commit:tag.commit },
+    out.push({ version: row.version, publishTimestamp: Number(git(temp,['show','-s','--format=%ct',commit])),
+      source: { type:'git',url:'https://github.com/'+source.repository,commit },
       engines: { dsh:manifest.engines.dsh } });
   }
   return out;
