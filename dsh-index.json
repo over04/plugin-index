@@ -123,6 +123,18 @@
       },
       "versions": [
         {
+          "version": "0.1.0-dev.15",
+          "publishTimestamp": 1796235724,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "f73267916c178bfb0759ea441e490e8336c646f3"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
           "version": "0.1.0-dev.14",
           "publishTimestamp": 1796234499,
           "source": {
@@ -145,22 +157,10 @@
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0"
           }
-        },
-        {
-          "version": "0.1.0-dev.12",
-          "publishTimestamp": 1796232603,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-general-enhancements",
-            "commit": "e9dbcda91815d5570552c038e553bc32792532d7"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
-          }
         }
       ],
       "dist-tags": {
-        "next": "0.1.0-dev.14"
+        "next": "0.1.0-dev.15"
       },
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTU5NGUiLz48cmVjdCB4PSIxMCIgeT0iMTQiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzNyIgcng9IjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4ZmZmNiIgc3Ryb2tlLXdpZHRoPSIzLjUiLz48cGF0aCBkPSJNMTkgMzloMjZNMTkgMzFoMTdNMzkgMjRoN3Y3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlOGZmZjYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJtMzcgMzMgOC04IiBzdHJva2U9IiNiNGYzY2UiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="
     }
