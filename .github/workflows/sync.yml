@@ -1,0 +1,34 @@
+name: Sync DSH plugin index
+on:
+  push:
+    branches: [main]
+    paths: [sources.json, dsh-index.json, scripts/**, package.json, package-lock.json, .github/workflows/sync.yml]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: dsh-index
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run sync
+      - name: Commit index changes
+        run: |
+          git diff --quiet -- dsh-index.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dsh-index.json
+          git commit -m "Sync DSH plugin index"
+          git push origin HEAD:main

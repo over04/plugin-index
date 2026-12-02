@@ -1,0 +1,7 @@
+[
+  {
+    "name": "dsh-mobile-enhancements",
+    "repository": "over04/dsh-mobile-enhancements",
+    "channels": { "latest": "main", "next": "dev-rebuild" }
+  }
+]

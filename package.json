@@ -1,0 +1,1 @@
+{"name":"over04-plugin-index","private":true,"type":"module","scripts":{"sync":"node scripts/sync.mjs","test":"node --test scripts/sync.test.mjs"},"dependencies":{"@deepseek-ai/dsh-plugin-market-index":"0.2.2-rc.5","semver":"7.7.4"}}

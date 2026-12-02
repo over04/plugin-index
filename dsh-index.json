@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "title": {
+    "en": "over04 Plugin Index",
+    "zh": "over04 插件索引"
+  },
+  "plugins": [
+    {
+      "name": "dsh-mobile-enhancements",
+      "title": {
+        "en": "DSH Mobile Enhancements",
+        "zh": "DSH 移动端优化"
+      },
+      "description": {
+        "en": "Native file menus and mobile terminal input",
+        "zh": "移动端文件菜单和终端输入"
+      },
+      "author": "over04",
+      "repository": {
+        "url": "https://github.com/over04/dsh-mobile-enhancements"
+      },
+      "dist-tags": {
+        "latest": "0.1.0"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796211132,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "ae36ae6774ee8be47b308d3d1686176ca3d332db"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}
