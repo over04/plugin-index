@@ -15,9 +15,11 @@ https://raw.githubusercontent.com/over04/plugin-index/main/dsh-index.json
 flowchart TD
     A["提交到 dev"] --> B{"插件内容有改动？"}
     B -->|"只改文档或测试"| C["不发版"]
-    B -->|"有"| D["预览版：0.1.1-dev.1 → 0.1.1-dev.2"]
-    E["插件变更合入 main"] --> F["稳定版：0.1.1"]
-    F -.->|"下一轮"| G["预览版：0.1.2-dev.1"]
+    B -->|"有"| D["预览版：x.y.z-dev.1 → x.y.z-dev.2"]
+    E["合入 main"] --> J{"已明确批准发布稳定版？"}
+    J -->|"是"| F["稳定版"]
+    J -->|"否"| C
+    F -.->|"下一轮"| G["下一补丁版本的 dev.1"]
     D --> H["按提交哈希发布"]
     F --> H
     G --> H
@@ -26,7 +28,7 @@ flowchart TD
 
 ## 接入新插件
 
-1. **首次发布**：新插件须使用 `over04` 名下的公开仓库。参考现有的[发布脚本](https://github.com/over04/dsh-mobile-enhancements/blob/dev/scripts/publish-dsh.mjs)和 [Actions 工作流](https://github.com/over04/dsh-mobile-enhancements/blob/dev/.github/workflows/publish-dsh.yml)，将 `START_DEV` 设置为新仓库 `dev` 分支上的发布起点，并按需调整版本基线。确认首个待发布的代码提交在起点之后。发布后检查 `dist/dsh-distributions.json` 已记录版本和完整提交哈希；该提交里的 `package.json` 要有匹配的包名和版本，以及 `dsh.bundle`、`engines.dsh`。
+1. **首次发布**：新插件只发 `dev` 预览。稳定版须经所有者明确批准；合入 `main` 不视为批准。新插件须使用 `over04` 名下的公开仓库。参考现有的[发布脚本](https://github.com/over04/dsh-general-enhancements/blob/dev/scripts/publish-dsh.mjs)和 [Actions 工作流](https://github.com/over04/dsh-general-enhancements/blob/dev/.github/workflows/publish-dsh.yml)，将 `START_DEV` 设置为新仓库 `dev` 分支上的发布起点，并按需调整版本基线。`publish_stable` 保持默认关闭。确认首个待发布的代码提交在起点之后。发布后检查 `dist/dsh-distributions.json` 已记录版本和完整提交哈希；该提交里的 `package.json` 要有匹配的包名和版本，以及 `dsh.bundle`、`engines.dsh`。
 2. **索引配置**：在 [`sources.json`](sources.json) 数组里新增一项，提交到这个仓库的 `main`。`icon` 为可选字段。索引工作流会生成 `dsh-index.json`。同步成功后，在 DSH「发现」中刷新索引。
 
 ```json
