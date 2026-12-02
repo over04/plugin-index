@@ -24,5 +24,17 @@
       "en": "Avoid invalid escalation requests while retaining DSH sandbox and approvals.",
       "zh": "减少无效的沙箱权限提升请求，保留 DSH 的沙箱限制和审批流程。"
     }
+  },
+  {
+    "name": "dsh-general-enhancements",
+    "repository": "over04/dsh-general-enhancements",
+    "title": {
+      "en": "DSH General Enhancements",
+      "zh": "DSH 通用增强"
+    },
+    "description": {
+      "en": "Expand the conversation composer and use Enter for line breaks.",
+      "zh": "放大对话输入框，回车换行。"
+    }
   }
 ]
