@@ -20,9 +20,21 @@
         "url": "https://github.com/over04/dsh-mobile-enhancements"
       },
       "dist-tags": {
-        "next": "0.1.1-dev.7"
+        "next": "0.1.1-dev.8"
       },
       "versions": [
+        {
+          "version": "0.1.1-dev.8",
+          "publishTimestamp": 1796224179,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "094d95b55faa8a97d547a1ec5ef723972748e7e9"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        },
         {
           "version": "0.1.1-dev.7",
           "publishTimestamp": 1796222874,
@@ -42,18 +54,6 @@
             "type": "git",
             "url": "https://github.com/over04/dsh-mobile-enhancements",
             "commit": "9d12eb0c1338600495a8194e106feb2f7528291f"
-          },
-          "engines": {
-            "dsh": ">=0.2.0-0 <0.3.0-0"
-          }
-        },
-        {
-          "version": "0.1.1-dev.5",
-          "publishTimestamp": 1796214437,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-mobile-enhancements",
-            "commit": "6f81b09a131144b9ab3e5e009fbc20e6a5824591"
           },
           "engines": {
             "dsh": ">=0.2.0-0 <0.3.0-0"
