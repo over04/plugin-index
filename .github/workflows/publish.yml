@@ -7,8 +7,8 @@ on:
         description: 'dev 生成构建，alpha、rc、stable 生成发布版本'
         type: string
         default: dev
-      line:
-        description: '切换到新的版本线，例如 0.2；设置时只执行版本线切换'
+      part:
+        description: '版本位，取 major、minor 或 patch；设置时只调整版本号'
         type: string
         default: ''
       runtime:
@@ -27,8 +27,8 @@ permissions:
   contents: write
 
 jobs:
-  line:
-    if: inputs.line != ''
+  bump:
+    if: inputs.part != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -46,20 +46,20 @@ jobs:
           path: .plugin-index
       - name: Install the publisher
         run: npm ci --prefix .plugin-index --ignore-scripts
-      - name: Switch the version line
+      - name: Bump the version
         env:
-          LINE: ${{ inputs.line }}
-        run: node .plugin-index/publish/set-line.ts --line "$LINE"
+          PART: ${{ inputs.part }}
+        run: node .plugin-index/publish/bump.ts --part "$PART"
 
   verify:
-    if: inputs.line == ''
+    if: inputs.part == ''
     uses: over04/plugin-index/.github/workflows/verify.yml@main
     with:
       runtime: ${{ inputs.runtime }}
       test: ${{ inputs.test }}
 
   publish:
-    if: inputs.line == ''
+    if: inputs.part == ''
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 20

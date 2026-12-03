@@ -1,10 +1,10 @@
-/** 切换版本线，是修改 X.Y 的唯一入口。 */
+/** 调整版本号，是手动改动 X、Y、Z 的唯一入口。 */
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import semver from 'semver'
-import { IDENTITY, LINE_MARKER, git, parseCatalog, publishedLine } from './publish-dsh.ts'
+import { IDENTITY, LINE_MARKER, git, parseCatalog, type Entry } from './publish-dsh.ts'
 
 const DIST = 'refs/heads/dist'
 const TRACKING = 'refs/remotes/origin/dist'
@@ -12,17 +12,33 @@ const CATALOG = 'dsh-distributions.json'
 const MANIFEST = 'package.json'
 const LOCK = 'package-lock.json'
 
-/** 把 package.json 的版本改为 X.Y.0，并推送到 dev。 */
-export function setLine(options: {
+export type Part = 'major' | 'minor' | 'patch'
+export const PARTS: readonly Part[] = ['major', 'minor', 'patch']
+
+/** 按当前已发布的最高版本计算加一后的版本，未发布的位归零。 */
+export function bumpVersion(base: string, part: Part): string {
+  const parsed = semver.parse(base)
+  if (!parsed) throw Error('Invalid version: ' + base)
+  if (part === 'major') return parsed.major + 1 + '.0.0'
+  if (part === 'minor') return parsed.major + '.' + (parsed.minor + 1) + '.0'
+  if (part === 'patch') return parsed.major + '.' + parsed.minor + '.' + (parsed.patch + 1)
+  throw Error('未知的版本位: ' + String(part))
+}
+
+const highest = (entries: readonly Entry[], fallback: string): string =>
+  entries.map((entry) => entry.version).sort(semver.rcompare)[0] ?? fallback
+
+/** 把 package.json 的版本改到加一后的值，并推送到 dev。 */
+export function bump(options: {
   cwd?: string
-  line?: string
+  part?: string
   source?: string
   target?: string
   dryRun?: boolean
   log?: (message: string) => void
 } = {}): string | null {
-  const { cwd = process.cwd(), line = '', source, target = 'refs/heads/dev', dryRun = false, log = console.log } = options
-  if (!/^\d+\.\d+$/.test(line)) throw Error('版本线格式应为 X.Y，收到 ' + JSON.stringify(line))
+  const { cwd = process.cwd(), part = 'patch', source, target = 'refs/heads/dev', dryRun = false, log = console.log } = options
+  if (!PARTS.includes(part as Part)) throw Error('版本位只能是 major、minor 或 patch，收到 ' + JSON.stringify(part))
   const commit = source ?? git(cwd, ['rev-parse', 'HEAD'])
   const manifest = JSON.parse(git(cwd, ['show', commit + ':' + MANIFEST])) as { name: string; version: string }
   const lock = JSON.parse(git(cwd, ['show', commit + ':' + LOCK])) as {
@@ -38,14 +54,13 @@ export function setLine(options: {
   const named = 'dsh-distributions.' + manifest.name + '.json'
   const catalog = dist !== '' && git(cwd, ['ls-tree', dist, '--', named]) !== '' ? named : CATALOG
   const entries = dist === '' ? [] : parseCatalog(git(cwd, ['show', dist + ':' + catalog]))
-  const current = publishedLine(entries)
-  if (current === line) { log('已处于 ' + line + ' 版本线，无需切换'); return null }
-  if (current !== '' && semver.gt(current + '.0', line + '.0')) throw Error('版本线只能前进，当前为 ' + current)
+  const base = highest(entries, manifest.version)
+  const version = bumpVersion(base, part as Part)
+  if (manifest.version === version) { log('已经是 ' + version + '，无需调整'); return null }
+  if (!semver.gt(version, base)) throw Error('版本号只能前进，当前为 ' + base)
+  if (dryRun) { log('将改为 ' + version + ' (dry run)'); return version }
 
-  const version = line + '.0'
-  if (dryRun) { log('将切换到 ' + version + ' (dry run)'); return version }
-
-  const tree = mkdtempSync(join(tmpdir(), 'dsh-line-'))
+  const tree = mkdtempSync(join(tmpdir(), 'dsh-bump-'))
   let next = ''
   try {
     const env = { GIT_INDEX_FILE: join(tree, 'index'), ...IDENTITY }
@@ -57,7 +72,7 @@ export function setLine(options: {
       git(cwd, ['update-index', '--cacheinfo', '100644,' + blob + ',' + file], { env })
     }
     next = git(cwd, ['commit-tree', git(cwd, ['write-tree'], { env }), '-p', commit], {
-      env, input: 'Switch the version line to ' + line + '\n\n' + LINE_MARKER + line + '\n',
+      env, input: 'Bump the version to ' + version + '\n\n' + LINE_MARKER + version.split('.').slice(0, 2).join('.') + '\n',
     })
   } finally { rmSync(tree, { recursive: true, force: true }) }
   git(cwd, ['push', '--quiet', 'origin', next + ':' + target])
@@ -71,5 +86,5 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     const index = argv.indexOf('--' + name)
     return index < 0 ? undefined : argv[index + 1]
   }
-  setLine({ line: option('line'), source: option('source'), dryRun: argv.includes('--dry-run') })
+  bump({ part: option('part') ?? 'patch', source: option('source'), dryRun: argv.includes('--dry-run') })
 }
