@@ -11,6 +11,10 @@ on:
         description: '无浏览器的测试命令'
         type: string
         default: 'npm test --if-present'
+    outputs:
+      sha:
+        description: '被校验的 dev 提交'
+        value: ${{ jobs.verify.outputs.sha }}
 
 permissions:
   contents: read
@@ -19,8 +23,15 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      sha: ${{ steps.source.outputs.sha }}
     steps:
+      - name: Resolve the dev commit
+        id: source
+        run: echo "sha=$(git ls-remote https://github.com/${{ github.repository }}.git refs/heads/dev | cut -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ steps.source.outputs.sha }}
       - uses: actions/setup-node@v6
         with:
           node-version: '24'

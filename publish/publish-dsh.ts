@@ -70,6 +70,25 @@ export function parseCatalog(content: string): Entry[] {
 
 const patchOf = (version: string): number => semver.parse(version)?.patch ?? -1
 
+/** 版本线，取主次版本号。 */
+export const lineOf = (version: string): string => {
+  const parsed = semver.parse(version)
+  if (!parsed) throw Error('Invalid version: ' + version)
+  return parsed.major + '.' + parsed.minor
+}
+
+/** 已发布版本中的最高版本线。 */
+export function publishedLine(entries: readonly Entry[]): string {
+  let best = ''
+  for (const entry of entries) {
+    const candidate = lineOf(entry.version)
+    if (best === '' || semver.gt(candidate + '.0', best + '.0')) best = candidate
+  }
+  return best
+}
+
+export const LINE_MARKER = 'Release-Line: '
+
 /**
  * Pick the next version for one channel.
  * A dev build keeps the patch of the line it belongs to and only advances its build counter; a
@@ -129,6 +148,8 @@ export function publish(options: {
   const present = new Set(git(cwd, ['ls-tree', '-r', '--name-only', commit, '--', ...files]).split('\n'))
   for (const file of files) if (!present.has(file)) throw Error('Missing runtime file in ' + commit + ': ' + file)
 
+  const baseline = manifest.version
+  const line = lineOf(baseline)
   let dist = ''
   try {
     git(cwd, ['fetch', '--quiet', '--no-tags', 'origin', DIST + ':' + TRACKING])
@@ -138,7 +159,12 @@ export function publish(options: {
   const named = 'dsh-distributions.' + manifest.name + '.json'
   const catalog = dist !== '' && git(cwd, ['ls-tree', dist, '--', named]) !== '' ? named : CATALOG
   const entries = dist === '' ? [] : parseCatalog(git(cwd, ['show', dist + ':' + catalog]))
-  const version = nextVersion(manifest.version, entries, channel)
+  // 版本线只能由 set-line 操作改动；手改 package.json 会被挡在这里。
+  const current = publishedLine(entries)
+  if (current !== '' && current !== line && !git(cwd, ['show', '-s', '--format=%B', commit]).includes(LINE_MARKER + line)) {
+    throw Error('版本线属于发布流程，请用 line 操作从 ' + current + ' 切到 ' + line)
+  }
+  const version = nextVersion(baseline, entries, channel)
   // A dev push that leaves the runtime files untouched publishes nothing; releases are explicit.
   const fingerprint = (target: string): string => git(cwd, ['ls-tree', '-r', target, '--', ...files])
   const latest = entries.filter((entry) => entry.channel === 'dev').at(-1)
