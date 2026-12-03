@@ -63,7 +63,8 @@ jobs:
     uses: over04/plugin-index/.github/workflows/verify.yml@main
     with:
       runtime: ${{ inputs.runtime }}
-      test: ${{ inputs.test }}
+      # dev 构建只做类型检查与构建，测试留给发布。
+      test: ${{ inputs.channel == 'dev' && '' || inputs.test }}
 
   publish:
     if: inputs.part == ''
