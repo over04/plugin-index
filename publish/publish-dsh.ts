@@ -134,7 +134,10 @@ export function publish(options: {
     git(cwd, ['fetch', '--quiet', '--no-tags', 'origin', DIST + ':' + TRACKING])
     dist = git(cwd, ['rev-parse', TRACKING])
   } catch { dist = '' }
-  const entries = dist === '' ? [] : parseCatalog(git(cwd, ['show', dist + ':' + CATALOG]))
+  // A plugin may keep its catalog under its package name; that file wins when it exists.
+  const named = 'dsh-distributions.' + manifest.name + '.json'
+  const catalog = dist !== '' && git(cwd, ['ls-tree', dist, '--', named]) !== '' ? named : CATALOG
+  const entries = dist === '' ? [] : parseCatalog(git(cwd, ['show', dist + ':' + catalog]))
   const version = nextVersion(manifest.version, entries, channel)
   // A dev push that leaves the runtime files untouched publishes nothing; releases are explicit.
   const fingerprint = (target: string): string => git(cwd, ['ls-tree', '-r', target, '--', ...files])
@@ -163,10 +166,11 @@ export function publish(options: {
   } finally { rmSync(tree, { recursive: true, force: true }) }
 
   const publishedAt = Math.floor(Date.now() / 1000)
-  const catalog = { format: 1, releases: [...entries, { version, source: commit, commit: release, publishedAt }] }
+  const next = { format: 1, releases: [...entries, { version, source: commit, commit: release, publishedAt }] }
   const env = IDENTITY
-  const blob = git(cwd, ['hash-object', '-w', '--stdin'], { input: JSON.stringify(catalog, null, 2) + '\n', env })
-  const catalogTree = git(cwd, ['mktree'], { input: '100644 blob ' + blob + '\t' + CATALOG + '\n', env })
+  const blob = git(cwd, ['hash-object', '-w', '--stdin'], { input: JSON.stringify(next, null, 2) + '\n', env })
+  // The distribution branch holds exactly one catalog, under the name this plugin uses.
+  const catalogTree = git(cwd, ['mktree'], { input: '100644 blob ' + blob + '\t' + catalog + '\n' })
   const parents = dist === '' ? ['-p', release] : ['-p', dist, '-p', release]
   const head = git(cwd, ['commit-tree', catalogTree, ...parents], { env, input: 'Record ' + version + '\n' })
   git(cwd, ['push', '--quiet', 'origin', head + ':' + DIST])
