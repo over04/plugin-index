@@ -2,7 +2,7 @@
 
 [返回 DSH 插件开发规范](plugin-development.md)
 
-README 帮使用者确认插件能做什么、效果如何、怎样用 Git 安装。接口、构建和测试细节放在 `docs/dev/`。
+README 说明插件功能、效果与 Git 安装方式。接口、构建和测试细节放在 `docs/dev/`。
 
 ## 页面结构
 
