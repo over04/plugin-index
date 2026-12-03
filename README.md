@@ -23,9 +23,16 @@ https://raw.githubusercontent.com/over04/plugin-index/main/dsh-index.json
 
 ```mermaid
 flowchart LR
-    D["dev · 插件内容变更"] --> P["预览版"]
-    M["main · 批准发布"] --> S["稳定版"]
-    P --> H["登记提交哈希"]
-    S --> H
-    H --> I["自动同步到 DSH 发现"]
+    D["dev · 运行文件变更"] --> P["X.Y.Z-dev.N"]
+    M["main · 手动选通道"] --> A["alpha"]
+    M --> R["rc"]
+    M --> S["X.Y.Z 稳定版"]
+    P --> DH["dsh-index-dev.json"]
+    A --> MH["dsh-index.json"]
+    R --> MH
+    S --> MH
+    DH --> I["DSH 发现"]
+    MH --> I
 ```
+
+发布实现只有一份，在 [`publish/publish-dsh.ts`](publish/publish-dsh.ts)；插件仓库只调用 [可复用工作流](.github/workflows/publish.yml)。

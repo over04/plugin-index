@@ -2,7 +2,7 @@ name: Sync DSH plugin index
 on:
   push:
     branches: [main]
-    paths: [sources.json, dsh-index.json, scripts/**, package.json, package-lock.json, .github/workflows/sync.yml]
+    paths: [sources.json, dsh-index.json, dsh-index-dev.json, scripts/**, publish/**, package.json, package-lock.json, tsconfig.json, .github/workflows/sync.yml]
   workflow_dispatch:
   schedule:
     - cron: '3,13,23,33,43,53 * * * *'
@@ -24,13 +24,14 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --ignore-scripts
+      - run: npm run typecheck
       - run: npm test
       - run: npm run sync
       - name: Commit index changes
         run: |
-          git diff --quiet -- dsh-index.json && exit 0
+          if git diff --quiet -- dsh-index.json dsh-index-dev.json; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- dsh-index.json
+          git add -- dsh-index.json dsh-index-dev.json
           git commit -m "Sync DSH plugin index"
           git push origin HEAD:main

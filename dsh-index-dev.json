@@ -1,0 +1,453 @@
+{
+  "format": 1,
+  "title": {
+    "en": "over04 Plugin Index (dev)",
+    "zh": "over04 插件索引（开发版）"
+  },
+  "plugins": [
+    {
+      "name": "dsh-mobile-enhancements",
+      "title": {
+        "en": "DSH Mobile Enhancements",
+        "zh": "DSH 移动端增强"
+      },
+      "description": {
+        "en": "Mobile enhancements",
+        "zh": "移动端增强"
+      },
+      "author": "over04",
+      "repository": {
+        "url": "https://github.com/over04/dsh-mobile-enhancements"
+      },
+      "versions": [
+        {
+          "version": "0.1.1-dev.14",
+          "publishTimestamp": 1796319758,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "9e32e1d10dae8b12e57c04e236ceba4c76f036c7"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.1-dev.13",
+          "publishTimestamp": 1796319757,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "fa53509b5ef495d0fb94572b042bc97e71704786"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.1-dev.12",
+          "publishTimestamp": 1796319755,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "6ab85fe8315dfca16813445ce99ba7e33560c428"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.1-dev.11",
+          "publishTimestamp": 1796314381,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "787568312ab71fd3abf0f5faf5a330ce4c7d4333"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.1-dev.10",
+          "publishTimestamp": 1796272372,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "570d960b60f3d74706821246963fa1a7b4ef6b20"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.1-dev.9",
+          "publishTimestamp": 1796225317,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "92de7e5bafbe255d79cbb8ae9538492d0adcb47a"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.1-dev.8",
+          "publishTimestamp": 1796224179,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "094d95b55faa8a97d547a1ec5ef723972748e7e9"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.1-dev.7",
+          "publishTimestamp": 1796222874,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "a4cbd5836e336fb30965392649819b20c039617a"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.1-dev.6",
+          "publishTimestamp": 1796216449,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "9d12eb0c1338600495a8194e106feb2f7528291f"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.1-dev.5",
+          "publishTimestamp": 1796214437,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "6f81b09a131144b9ab3e5e009fbc20e6a5824591"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        }
+      ],
+      "icon": "https://raw.githubusercontent.com/over04/dsh-mobile-enhancements/main/docs/icon.svg"
+    },
+    {
+      "name": "dsh-sandbox-escalation-fix",
+      "title": {
+        "en": "DSH Sandbox Escalation Compatibility",
+        "zh": "DSH 沙箱权限请求兼容"
+      },
+      "description": {
+        "en": "Sandbox permission request compatibility",
+        "zh": "沙箱权限请求兼容"
+      },
+      "author": "over04",
+      "repository": {
+        "url": "https://github.com/over04/dsh-sandbox-escalation-fix"
+      },
+      "versions": [
+        {
+          "version": "0.2.1-dev.1",
+          "publishTimestamp": 1796217546,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-sandbox-escalation-fix",
+            "commit": "893a4020c396dc981caa5daa25eaef005444f027"
+          },
+          "engines": {
+            "dsh": "0.2.2-rc.5"
+          }
+        }
+      ],
+      "icon": "https://raw.githubusercontent.com/over04/dsh-sandbox-escalation-fix/main/docs/icon.svg"
+    },
+    {
+      "name": "dsh-general-enhancements",
+      "title": {
+        "en": "DSH General Enhancements",
+        "zh": "DSH 通用增强"
+      },
+      "description": {
+        "en": "General enhancements",
+        "zh": "通用增强"
+      },
+      "author": "over04",
+      "repository": {
+        "url": "https://github.com/over04/dsh-general-enhancements"
+      },
+      "versions": [
+        {
+          "version": "0.1.0-dev.27",
+          "publishTimestamp": 1796316698,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "f9584254aa4d5e0383efc93ae5fb892339a7fd9c"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.26",
+          "publishTimestamp": 1796272566,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "e2db369403b0bcaf95b1f17883fcadd5b95eb8bc"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.25",
+          "publishTimestamp": 1796271409,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "bdbfc74c627327b1fcd7df1d85facfd4b0418740"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.24",
+          "publishTimestamp": 1796265353,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "dfff231a0bf3eb723a407b91051ce506ac382dfa"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.23",
+          "publishTimestamp": 1796264423,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "4278cfeacc5ddb8c9965e5ade19d55ed939fd3f7"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.22",
+          "publishTimestamp": 1796242302,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "80cd31aea6b791be5c013d54e73f9f82a3313eca"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.21",
+          "publishTimestamp": 1796240743,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "75f7741d556f83ffa05231082d38a198437ae8b2"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.20",
+          "publishTimestamp": 1796240552,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "eeedcf0caf1e114d00cd5e47df6e42f67382150e"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.19",
+          "publishTimestamp": 1796239715,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "6a4b68707b6c673bc6b3125c22555ba3c158871a"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.18",
+          "publishTimestamp": 1796238350,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "3fc76dad9ac41cf00903f672c6b992d8d27d4552"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        }
+      ],
+      "icon": "https://raw.githubusercontent.com/over04/dsh-general-enhancements/main/docs/icon.svg"
+    },
+    {
+      "name": "dsh-access-gateway",
+      "title": {
+        "en": "DSH Access Gateway",
+        "zh": "DSH 访问网关"
+      },
+      "description": {
+        "en": "Web sharing, mobile pairing, notifications and restart.",
+        "zh": "网页共享、手机配对、通知与重启。"
+      },
+      "author": "over04",
+      "repository": {
+        "url": "https://github.com/over04/dsh-access-gateway"
+      },
+      "versions": [
+        {
+          "version": "0.1.0-dev.16",
+          "publishTimestamp": 1796304043,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "62a674989262244c2b2b80379e14a8fad3fc9d3c"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.15",
+          "publishTimestamp": 1796299037,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "203fe0b3e5b4e243f4f28cad5ca88756c62027ef"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.14",
+          "publishTimestamp": 1796298655,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "5bbd213a1d19fc9fa4d3f9434efa7bf0f9bcda8a"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.13",
+          "publishTimestamp": 1796298397,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "20daceb88b8f4d26d19b537a0830363e44c33116"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.12",
+          "publishTimestamp": 1796297788,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "7374bdb479c689c495ef69e755cebe6a1b2787af"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.11",
+          "publishTimestamp": 1796297052,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "84ff58385fe4e293a96da6df03f403b70c652dcf"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.10",
+          "publishTimestamp": 1796296690,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "1f5426506c4f176bc750bcfe3bdae554357b716a"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.9",
+          "publishTimestamp": 1796295705,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "a47c3fe53a5311ba6555423f6e08c2ef71942744"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.8",
+          "publishTimestamp": 1796295103,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "9add98fd6e075cfc256c3d98dc8fae375ca81181"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.7",
+          "publishTimestamp": 1796294889,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "f0551c35dbb31cbacbec3140e87baf2d750b6144"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        }
+      ],
+      "icon": "https://raw.githubusercontent.com/over04/dsh-access-gateway/main/docs/icon.svg"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+name: Publish DSH distribution
+
+on:
+  workflow_call:
+    inputs:
+      channel:
+        description: 'dev publishes a build; alpha, rc and stable publish a release'
+        type: string
+        default: dev
+      runtime:
+        description: 'Comma-separated files that make up the installed plugin'
+        type: string
+        default: 'lib/index.js,lib/client.js,cordis.patch.yml,package.json,package-lock.json'
+    secrets:
+      DSH_INDEX_SYNC_TOKEN:
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Verify sources and generated files
+        run: |
+          npm ci
+          npm run typecheck --if-present
+          npm run build
+          git diff --exit-code -- lib/
+          npm test
+      - uses: actions/checkout@v6
+        with:
+          repository: over04/plugin-index
+          ref: main
+          path: .plugin-index
+      - name: Install the publisher
+        run: npm ci --prefix .plugin-index --ignore-scripts
+      - name: Publish
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          RUNTIME: ${{ inputs.runtime }}
+        run: node .plugin-index/publish/publish-dsh.ts --channel "$CHANNEL" --runtime "$RUNTIME"
+      - name: Trigger index sync
+        env:
+          INDEX_SYNC_TOKEN: ${{ secrets.DSH_INDEX_SYNC_TOKEN }}
+        run: |
+          if [ -z "$INDEX_SYNC_TOKEN" ]; then
+            echo "::warning::DSH_INDEX_SYNC_TOKEN is not configured; the scheduled sync will pick this release up."
+            exit 0
+          fi
+          curl --silent --show-error --fail-with-body --retry 3 --max-time 20 \
+            --header "Authorization: Bearer $INDEX_SYNC_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --header 'Content-Type: application/json' \
+            --data '{"ref":"main"}' \
+            https://api.github.com/repos/over04/plugin-index/actions/workflows/sync.yml/dispatches

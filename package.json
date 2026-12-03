@@ -1,1 +1,19 @@
-{"name":"over04-plugin-index","private":true,"type":"module","scripts":{"sync":"node scripts/sync.mjs","test":"node --test scripts/sync.test.mjs"},"dependencies":{"@deepseek-ai/dsh-plugin-market-index":"0.2.2-rc.5","semver":"7.7.4"}}
+{
+  "name": "over04-plugin-index",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.ts",
+    "test": "node --test scripts/*.test.ts publish/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "0.2.2-rc.5",
+    "semver": "7.7.4"
+  },
+  "devDependencies": {
+    "@types/node": "24.0.0",
+    "@types/semver": "7.7.1",
+    "typescript": "5.9.3"
+  }
+}

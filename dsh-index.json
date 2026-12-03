@@ -19,9 +19,6 @@
       "repository": {
         "url": "https://github.com/over04/dsh-mobile-enhancements"
       },
-      "dist-tags": {
-        "next": "0.1.1-dev.14"
-      },
       "versions": [
         {
           "version": "0.1.1-dev.14",
@@ -30,30 +27,6 @@
             "type": "git",
             "url": "https://github.com/over04/dsh-mobile-enhancements",
             "commit": "9e32e1d10dae8b12e57c04e236ceba4c76f036c7"
-          },
-          "engines": {
-            "dsh": ">=0.2.0-0 <0.3.0-0"
-          }
-        },
-        {
-          "version": "0.1.1-dev.13",
-          "publishTimestamp": 1796319757,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-mobile-enhancements",
-            "commit": "fa53509b5ef495d0fb94572b042bc97e71704786"
-          },
-          "engines": {
-            "dsh": ">=0.2.0-0 <0.3.0-0"
-          }
-        },
-        {
-          "version": "0.1.1-dev.12",
-          "publishTimestamp": 1796319755,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-mobile-enhancements",
-            "commit": "6ab85fe8315dfca16813445ce99ba7e33560c428"
           },
           "engines": {
             "dsh": ">=0.2.0-0 <0.3.0-0"
@@ -88,23 +61,8 @@
           "engines": {
             "dsh": "0.2.2-rc.5"
           }
-        },
-        {
-          "version": "0.2.1-dev.1",
-          "publishTimestamp": 1796217546,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-sandbox-escalation-fix",
-            "commit": "893a4020c396dc981caa5daa25eaef005444f027"
-          },
-          "engines": {
-            "dsh": "0.2.2-rc.5"
-          }
         }
       ],
-      "dist-tags": {
-        "latest": "0.2.1"
-      },
       "icon": "https://raw.githubusercontent.com/over04/dsh-sandbox-escalation-fix/main/docs/icon.svg"
     },
     {
@@ -133,35 +91,8 @@
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0"
           }
-        },
-        {
-          "version": "0.1.0-dev.26",
-          "publishTimestamp": 1796272566,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-general-enhancements",
-            "commit": "e2db369403b0bcaf95b1f17883fcadd5b95eb8bc"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
-          }
-        },
-        {
-          "version": "0.1.0-dev.25",
-          "publishTimestamp": 1796271409,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-general-enhancements",
-            "commit": "bdbfc74c627327b1fcd7df1d85facfd4b0418740"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
-          }
         }
       ],
-      "dist-tags": {
-        "next": "0.1.0-dev.27"
-      },
       "icon": "https://raw.githubusercontent.com/over04/dsh-general-enhancements/main/docs/icon.svg"
     },
     {
@@ -190,36 +121,9 @@
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0"
           }
-        },
-        {
-          "version": "0.1.0-dev.15",
-          "publishTimestamp": 1796299037,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-access-gateway",
-            "commit": "203fe0b3e5b4e243f4f28cad5ca88756c62027ef"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
-          }
-        },
-        {
-          "version": "0.1.0-dev.14",
-          "publishTimestamp": 1796298655,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-access-gateway",
-            "commit": "5bbd213a1d19fc9fa4d3f9434efa7bf0f9bcda8a"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
-          }
         }
       ],
-      "icon": "https://raw.githubusercontent.com/over04/dsh-access-gateway/main/docs/icon.svg",
-      "dist-tags": {
-        "next": "0.1.0-dev.16"
-      }
+      "icon": "https://raw.githubusercontent.com/over04/dsh-access-gateway/main/docs/icon.svg"
     }
   ]
 }
