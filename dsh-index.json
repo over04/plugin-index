@@ -167,8 +167,8 @@
     {
       "name": "dsh-universal-restart",
       "title": {
-        "en": "DSH Universal Restart",
-        "zh": "DSH 跨平台重启"
+        "en": "DSH Access Gateway",
+        "zh": "DSH 访问网关"
       },
       "description": {
         "en": "Restart from the sidebar with confirmation.",
@@ -216,7 +216,7 @@
           }
         }
       ],
-      "icon": "https://raw.githubusercontent.com/over04/dsh-universal-restart/main/docs/icon.svg",
+      "icon": "https://raw.githubusercontent.com/over04/dsh-access-gateway/main/docs/icon.svg",
       "dist-tags": {
         "next": "0.1.0-dev.4"
       }
