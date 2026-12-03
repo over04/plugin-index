@@ -50,6 +50,13 @@ jobs:
         env:
           PART: ${{ inputs.part }}
         run: node .plugin-index/publish/bump.ts --part "$PART"
+      - name: Publish the build for the new version
+        env:
+          RUNTIME: ${{ inputs.runtime }}
+        run: |
+          git fetch --quiet origin dev
+          git checkout --quiet FETCH_HEAD
+          node .plugin-index/publish/publish-dsh.ts --channel dev --runtime "$RUNTIME"
 
   verify:
     if: inputs.part == ''
