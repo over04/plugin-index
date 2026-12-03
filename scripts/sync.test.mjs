@@ -73,8 +73,8 @@ test('loads a tagless release branch, retains three previews and rejects reassig
     git('add','.'); git('commit','-qm',version);
     records.push({version,commit:git('rev-parse','HEAD'),source:parent});
   };
-  const save = () => {
-    writeFileSync(join(repo,'dsh-distributions.json'),catalog(records));
+  const save = (file = 'dsh-distributions.json') => {
+    writeFileSync(join(repo,file),catalog(records));
     git('add','.'); git('commit','-qm','catalog');
   };
   add('0.1.1-dev.1','0.1.0');
@@ -83,6 +83,10 @@ test('loads a tagless release branch, retains three previews and rejects reassig
   const source = {name:'fixture',repository:'over04/fixture'};
   const result = readDistribution(scratch,repo,source);
   assert.deepEqual(result.map(v => v.version),['0.1.2-dev.1','0.1.1','0.1.1-dev.3','0.1.1-dev.2']);
+  const independent = {...source,packageCatalog:true};
+  assert.deepEqual(readDistribution(scratch,repo,independent),[]);
+  save('dsh-distributions.fixture.json');
+  assert.deepEqual(readDistribution(scratch,repo,independent),result);
   assert.equal(git('tag','--list'),'');
   add('0.1.2-dev.2','wrong');
   save();

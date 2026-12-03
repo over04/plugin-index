@@ -67,7 +67,9 @@ export function reconcile(plugin, entries, legacySeed) {
 export function readDistribution(temp, url, source, known = []) {
   git(temp,['init','-q']);
   git(temp,['fetch','--quiet','--no-tags','--depth=1',url,catalogRef]);
-  const entries = parseCatalog(git(temp,['show','FETCH_HEAD:dsh-distributions.json']));
+  const catalog = source.packageCatalog ? 'dsh-distributions.' + source.name + '.json' : 'dsh-distributions.json';
+  if (source.packageCatalog && !git(temp,['ls-tree','FETCH_HEAD','--',catalog])) return [];
+  const entries = parseCatalog(git(temp,['show','FETCH_HEAD:' + catalog]));
   const cached = new Map(known.map(v => [v.version,v]));
   const out = [];
   for (const row of entries) {
@@ -119,6 +121,7 @@ export function sync() {
       else delete plugin.icon;
       reconcile(plugin,entries,source.legacySeed);
       if (!existing) index.plugins.push(plugin);
+      if (source.replaces) index.plugins = index.plugins.filter(entry => entry.name !== source.replaces);
       console.log('Indexed',source.name,JSON.stringify(plugin['dist-tags']));
     }
     parseMarketIndex(index,indexUrl);

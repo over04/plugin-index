@@ -40,16 +40,18 @@
     "icon": "https://raw.githubusercontent.com/over04/dsh-general-enhancements/main/docs/icon.svg"
   },
   {
-    "name": "dsh-universal-restart",
+    "name": "dsh-access-gateway",
     "repository": "over04/dsh-access-gateway",
     "title": {
       "en": "DSH Access Gateway",
       "zh": "DSH 访问网关"
     },
     "description": {
-      "en": "Restart from the sidebar with confirmation.",
-      "zh": "从侧栏确认后重启。"
+      "en": "Web sharing, mobile pairing, notifications and restart.",
+      "zh": "网页共享、手机配对、通知与重启。"
     },
-    "icon": "https://raw.githubusercontent.com/over04/dsh-access-gateway/main/docs/icon.svg"
+    "icon": "https://raw.githubusercontent.com/over04/dsh-access-gateway/main/docs/icon.svg",
+    "packageCatalog": true,
+    "replaces": "dsh-universal-restart"
   }
 ]
