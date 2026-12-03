@@ -165,14 +165,14 @@
       "icon": "https://raw.githubusercontent.com/over04/dsh-general-enhancements/main/docs/icon.svg"
     },
     {
-      "name": "dsh-universal-restart",
+      "name": "dsh-access-gateway",
       "title": {
         "en": "DSH Access Gateway",
         "zh": "DSH 访问网关"
       },
       "description": {
-        "en": "Restart from the sidebar with confirmation.",
-        "zh": "从侧栏确认后重启。"
+        "en": "Web sharing, mobile pairing, notifications and restart.",
+        "zh": "网页共享、手机配对、通知与重启。"
       },
       "author": "over04",
       "repository": {
@@ -180,36 +180,12 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.4",
-          "publishTimestamp": 1796284512,
+          "version": "0.1.0-dev.1",
+          "publishTimestamp": 1796287194,
           "source": {
             "type": "git",
-            "url": "https://github.com/over04/dsh-universal-restart",
-            "commit": "9b287a7f29145833d60976d479df8433aa712f08"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
-          }
-        },
-        {
-          "version": "0.1.0-dev.3",
-          "publishTimestamp": 1796283378,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-universal-restart",
-            "commit": "f103c5a20abab7c9c6b12bfd70eb8c6f915a1b42"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
-          }
-        },
-        {
-          "version": "0.1.0-dev.2",
-          "publishTimestamp": 1796278787,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-universal-restart",
-            "commit": "fc30de3644860d8dc673620f0d971c333493bfca"
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "c8d3bd96d982417f71a2f2b44255e33e14d67d28"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0"
@@ -218,7 +194,7 @@
       ],
       "icon": "https://raw.githubusercontent.com/over04/dsh-access-gateway/main/docs/icon.svg",
       "dist-tags": {
-        "next": "0.1.0-dev.4"
+        "next": "0.1.0-dev.1"
       }
     }
   ]
