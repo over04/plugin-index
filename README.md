@@ -13,6 +13,7 @@ https://raw.githubusercontent.com/over04/plugin-index/main/dsh-index.json
 | [DSH 通用增强](https://github.com/over04/dsh-general-enhancements) | 对话编辑、工具卡片和会话操作 |
 | [DSH 移动端增强](https://github.com/over04/dsh-mobile-enhancements) | 触屏文件菜单、终端输入与复制 |
 | [DSH 沙箱权限请求兼容](https://github.com/over04/dsh-sandbox-escalation-fix) | 适配当前会话可用的权限申请方式 |
+| [DSH 跨平台重启](https://github.com/over04/dsh-universal-restart) | 侧栏确认后重启 |
 
 ## 开发与发布
 

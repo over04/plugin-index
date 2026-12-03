@@ -38,5 +38,18 @@
       "zh": "通用增强"
     },
     "icon": "https://raw.githubusercontent.com/over04/dsh-general-enhancements/main/docs/icon.svg"
+  },
+  {
+    "name": "dsh-universal-restart",
+    "repository": "over04/dsh-universal-restart",
+    "title": {
+      "en": "DSH Universal Restart",
+      "zh": "DSH 跨平台重启"
+    },
+    "description": {
+      "en": "Restart from the sidebar with confirmation.",
+      "zh": "从侧栏确认后重启。"
+    },
+    "icon": "https://raw.githubusercontent.com/over04/dsh-universal-restart/main/docs/icon.svg"
   }
 ]
