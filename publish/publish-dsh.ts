@@ -78,8 +78,9 @@ const patchOf = (version: string): number => semver.parse(version)?.patch ?? -1
  */
 export function nextVersion(baseline: string, entries: readonly Entry[], channel: Channel): string {
   if (!CHANNELS.includes(channel)) throw Error('Unknown channel: ' + channel)
+  // A baseline may carry its own tag (0.2.0-win-linux); only its X.Y.Z takes part in numbering.
   const base = semver.parse(baseline)
-  if (!base || base.prerelease.length > 0) throw Error('The package baseline must be a plain X.Y.Z version: ' + baseline)
+  if (!base) throw Error('Invalid package baseline: ' + baseline)
   const line = entries.filter((entry) => {
     const parsed = semver.parse(entry.version)
     return parsed !== null && parsed.major === base.major && parsed.minor === base.minor

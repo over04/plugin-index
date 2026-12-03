@@ -31,6 +31,11 @@ test('a release needs the dev build it promotes', () => {
   assert.throws(() => nextVersion('0.1.0', [], 'alpha'), /No dev build/)
 })
 
+test('a tagged baseline still numbers from its X.Y.Z', () => {
+  assert.equal(nextVersion('0.2.0-win-linux', [row('0.2.1-dev.1'), row('0.2.1')], 'dev'), '0.2.2-dev.1')
+  assert.equal(nextVersion('0.2.0-win-linux', [row('0.2.1-dev.1')], 'stable'), '0.2.1')
+})
+
 test('a hand-maintained X.Y starts its own line', () => {
   assert.equal(nextVersion('0.2.0', [row('0.1.7-dev.3'), row('0.1.7')], 'dev'), '0.2.0-dev.1')
 })
