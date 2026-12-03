@@ -78,13 +78,15 @@ flowchart LR
 
 ## 校验
 
-| 校验项 | 要求 |
-| :--- | :--- |
-| `npm ci` | 依赖可由锁文件完整安装 |
-| `npm run typecheck` | 仓库提供该脚本时执行 |
-| `npm run build` | 构建通过 |
-| `git diff --exit-code -- lib/` | 构建产物与仓库提交一致 |
-| `test` | 插件声明的命令，12 分钟内完成且不启动浏览器 |
+| 校验项 | dev 构建 | 发布版本 |
+| :--- | :--- | :--- |
+| `npm ci` | 执行 | 执行 |
+| `npm run typecheck` | 执行 | 执行 |
+| `npm run build` | 执行 | 执行 |
+| `git diff --exit-code -- lib/` | 执行 | 执行 |
+| `test` | 不执行 | 执行 |
+
+dev 构建只做类型检查、构建与产物一致性检查，从推送到发布完成约 20 秒。测试在发布时执行，不通过就不写入 `dist`，`main` 也不会移动。
 
 ## 插件仓库声明内容
 
