@@ -2,6 +2,21 @@
 
 [返回开发规范](../plugin-development.md)
 
+## 从模板仓库开始
+
+[DSH 插件模板](https://github.com/over04/dsh-plugin-template) 是一个能直接构建、测试和发布的最小插件，包含宿主入口、浏览器入口、构建脚本、发布工作流与合并校验。
+
+| 步骤 | 操作 |
+| :--- | :--- |
+| 1 | 复制仓库并修改 `package.json` 的 `name` |
+| 2 | 修改 `cordis.patch.yml` 的 `id` 与 `name` |
+| 3 | 修改两个入口里的 `id` |
+| 4 | 替换 `LICENSE` 与 `README.md` |
+
+下面的步骤说明每一部分的来由，从空白仓库开始时可以照做。
+
+## 目录结构
+
 本例使用严格 TypeScript。源码写在 `src/`，构建生成供 DSH 加载的 `lib/`。DSH 安装分发提交时直接加载构建产物。
 
 ```text

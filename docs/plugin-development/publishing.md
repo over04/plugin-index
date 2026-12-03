@@ -88,6 +88,8 @@ flowchart LR
 
 ## 插件仓库声明内容
 
+新建插件从 [DSH 插件模板](https://github.com/over04/dsh-plugin-template) 开始，其中的工作流文件可直接使用。
+
 ```yaml
 on:
   push: { branches: [dev] }

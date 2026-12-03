@@ -16,7 +16,7 @@
 
 | 当前任务 | 阅读范围 |
 | :--- | :--- |
-| 创建插件或首次本地安装 | [创建最小插件](plugin-development/quickstart.md) → [实现与接入](plugin-development/implementation.md) |
+| 创建插件或首次本地安装 | [插件模板](https://github.com/over04/dsh-plugin-template) → [创建最小插件](plugin-development/quickstart.md) → [实现与接入](plugin-development/implementation.md) |
 | 新增功能、修复交互或调整插件入口 | [实现与接入](plugin-development/implementation.md) → [兼容性测试](plugin-development/compatibility.md) |
 | 补测 DSH 版本或第三方插件组合 | [兼容性测试](plugin-development/compatibility.md) |
 | 更新功能介绍、Git 安装、徽章或截图 | [README 维护规则](readme-maintenance.md) |
