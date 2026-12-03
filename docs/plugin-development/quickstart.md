@@ -74,7 +74,7 @@ export function apply(): void {
 
 ## 构建并验证安装
 
-在示例父目录执行：
+在示例父目录执行下面的命令。
 
 ```sh
 cd dsh-example

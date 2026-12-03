@@ -4,7 +4,7 @@
 
 ## TypeScript 与类型边界
 
-- 插件源码只用 TypeScript（`.ts` / `.tsx`），启用 `strict: true`，由 `npm run typecheck` 验证。分发用的 JavaScript 由构建生成，不作手写源码维护。
+- 插件源码只用 TypeScript 文件，启用 `strict: true`，由 `npm run typecheck` 验证。分发用的 JavaScript 由构建生成，不作手写源码维护。
 - 优先复用 DSH 公开类型。当宿主事件、设置、DOM 或第三方插件返回的数据没有可靠类型时，从 `unknown` 开始校验并收窄。功能模块消费具名类型，不直接依赖未经校验的负载。
 - 以类型和校验表达数据形状。禁止用 `@ts-nocheck`、隐式或泛化的 `any`、无根据的断言替代类型设计。
 - 入口只负责注册、装配及生命周期管理。插件适配层负责理解宿主契约，功能模块各自负责其行为。公用类型和工具应有明确用途，跨模块共享时再提取。
