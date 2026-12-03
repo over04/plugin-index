@@ -23,10 +23,10 @@ https://raw.githubusercontent.com/over04/plugin-index/main/dsh-index.json
 
 ```mermaid
 flowchart LR
-    D["dev · 运行文件变更"] --> P["X.Y.Z-dev.N"]
+    D["dev · 运行时文件变更"] --> P["X.Y.Z-dev.N"]
     M["main · 手动选通道"] --> A["alpha"]
     M --> R["rc"]
-    M --> S["X.Y.Z 稳定版"]
+    M --> S["X.Y.Z 正式版"]
     P --> DH["dsh-index-dev.json"]
     A --> MH["dsh-index.json"]
     R --> MH
@@ -35,4 +35,13 @@ flowchart LR
     MH --> I
 ```
 
-发布实现只有一份，在 [`publish/publish-dsh.ts`](publish/publish-dsh.ts)；插件仓库只调用 [可复用工作流](.github/workflows/publish.yml)。
+| 文件 | 内容 | 保留 |
+| :--- | :--- | :--- |
+| [`dsh-index-dev.json`](dsh-index-dev.json) | 只有 dev 构建 | 最近 10 个 |
+| [`dsh-index.json`](dsh-index.json) | alpha、rc、正式版 | 全部正式版 + 最近 3 个 rc + 最近 3 个 alpha |
+
+| 组件 | 位置 |
+| :--- | :--- |
+| 发布实现（唯一一份） | [`publish/publish-dsh.ts`](publish/publish-dsh.ts) |
+| 可复用工作流 | [`.github/workflows/publish.yml`](.github/workflows/publish.yml) |
+| 索引生成 | [`scripts/sync.ts`](scripts/sync.ts) |
