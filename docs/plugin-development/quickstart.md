@@ -2,17 +2,22 @@
 
 [返回开发规范](../plugin-development.md)
 
-在 `dsh-example/` 下创建三个文件。示例直接使用 JavaScript，安装时无需编译。
+本例使用严格 TypeScript。源码写在 `src/`，构建生成供 DSH 加载的 `lib/`。DSH 安装分发提交时直接加载构建产物。
 
 ```text
 dsh-example/
 ├── package.json
+├── tsconfig.json
 ├── cordis.patch.yml
+├── src/
+│   └── index.ts
 └── lib/
-    └── index.js
+    └── index.js  # 构建生成
 ```
 
-**`package.json`：声明包名、入口、bundle 和支持的 DSH 版本。**
+## 声明入口和工具链
+
+**`package.json`**
 
 ```json
 {
@@ -21,14 +26,35 @@ dsh-example/
   "type": "module",
   "main": "./lib/index.js",
   "exports": { ".": "./lib/index.js" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "devDependencies": { "typescript": "5.9.3" },
   "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
   "engines": { "dsh": "0.2.2-rc.5 || 0.2.3-alpha.3" }
 }
 ```
 
-`engines.dsh` 是示例范围。正式提交时按实测结果填写，单独核对目标 RC 和 Alpha 是否满足 SemVer 范围。
+按实际验证结果填写 `engines.dsh`，分别核对目标 RC 和 Alpha 的 SemVer 匹配结果。
 
-**`cordis.patch.yml`：由 DSH 加载的插件 bundle 配置，属于插件仓库。**
+**`tsconfig.json`**
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "rootDir": "src",
+    "outDir": "lib",
+    "strict": true,
+    "noEmitOnError": true
+  },
+  "include": ["src/**/*.ts"]
+}
+```
+
+**`cordis.patch.yml`**
 
 ```yaml
 - insert:
@@ -36,24 +62,32 @@ dsh-example/
       name: dsh-example
 ```
 
-**`lib/index.js`：Cordis 插件入口。**
+**`src/index.ts`**
 
-```js
+```ts
 export const name = 'dsh-example'
 
-export function apply() {
+export function apply(): void {
   console.log('[dsh-example] loaded')
 }
 ```
 
-在 `dsh-example/` 的父目录运行下列命令。使用独立的 `plugin-dev` profile，确认配置输出中出现该 bundle，启动日志中出现 `[dsh-example] loaded`。
+## 构建并验证安装
+
+在示例父目录执行：
 
 ```sh
+cd dsh-example
+npm install
+npm run typecheck
+npm run build
+cd ..
+
 dsh plugin --profile plugin-dev add ./dsh-example
 dsh --profile plugin-dev --dump-config
 dsh --profile plugin-dev
 ```
 
-参阅 [DSH 官方：打包和安装插件](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md)。
+检查配置中是否有插件条目，启动日志中是否有 `[dsh-example] loaded`。提交依赖锁文件；CI 用 `npm ci` 安装。Git 分发提交必须包含可加载的构建产物。
 
-完成安装验证后，按需查看 [实现与接入](implementation.md) 和 [兼容性测试](compatibility.md)。
+后续按任务查阅 [实现与接入](implementation.md)、[兼容性测试](compatibility.md)或 [DSH 官方打包与安装说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md)。
