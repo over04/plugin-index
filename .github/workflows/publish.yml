@@ -4,15 +4,15 @@ on:
   workflow_call:
     inputs:
       channel:
-        description: 'dev publishes a build; alpha, rc and stable publish a release'
+        description: 'dev 生成构建，alpha、rc、stable 生成发布版本'
         type: string
         default: dev
       runtime:
-        description: 'Comma-separated files that make up the installed plugin'
+        description: '安装后实际加载的文件，以逗号分隔'
         type: string
         default: 'lib/index.js,lib/client.js,cordis.patch.yml,package.json,package-lock.json'
       test:
-        description: 'Command that gates the publish; must finish without a browser'
+        description: '无浏览器的测试命令'
         type: string
         default: 'npm test --if-present'
     secrets:
@@ -23,7 +23,14 @@ permissions:
   contents: write
 
 jobs:
+  verify:
+    uses: over04/plugin-index/.github/workflows/verify.yml@main
+    with:
+      runtime: ${{ inputs.runtime }}
+      test: ${{ inputs.test }}
+
   publish:
+    needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -34,16 +41,14 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: Verify sources and generated files
-        timeout-minutes: 12
-        env:
-          TEST: ${{ inputs.test }}
+      - name: Require main to match dev
+        if: inputs.channel != 'dev'
         run: |
-          npm ci
-          npm run typecheck --if-present
-          npm run build
-          git diff --exit-code -- lib/
-          sh -c "$TEST"
+          git fetch --quiet origin dev
+          if [ -n "$(git diff --name-only origin/dev HEAD)" ]; then
+            echo "::error::main 与 dev 内容不一致，先将 dev 合并到 main"
+            exit 1
+          fi
       - uses: actions/checkout@v6
         with:
           repository: over04/plugin-index
@@ -61,7 +66,7 @@ jobs:
           INDEX_SYNC_TOKEN: ${{ secrets.DSH_INDEX_SYNC_TOKEN }}
         run: |
           if [ -z "$INDEX_SYNC_TOKEN" ]; then
-            echo "::warning::DSH_INDEX_SYNC_TOKEN is not configured; the scheduled sync will pick this release up."
+            echo "::warning::DSH_INDEX_SYNC_TOKEN 未配置，索引由定时任务补足"
             exit 0
           fi
           curl --silent --show-error --fail-with-body --retry 3 --max-time 20 \
