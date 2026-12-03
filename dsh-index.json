@@ -180,6 +180,18 @@
       },
       "versions": [
         {
+          "version": "0.1.0-dev.10",
+          "publishTimestamp": 1796296690,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "1f5426506c4f176bc750bcfe3bdae554357b716a"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
           "version": "0.1.0-dev.9",
           "publishTimestamp": 1796295705,
           "source": {
@@ -202,23 +214,11 @@
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0"
           }
-        },
-        {
-          "version": "0.1.0-dev.7",
-          "publishTimestamp": 1796294889,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-access-gateway",
-            "commit": "f0551c35dbb31cbacbec3140e87baf2d750b6144"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
-          }
         }
       ],
       "icon": "https://raw.githubusercontent.com/over04/dsh-access-gateway/main/docs/icon.svg",
       "dist-tags": {
-        "next": "0.1.0-dev.9"
+        "next": "0.1.0-dev.10"
       }
     }
   ]
