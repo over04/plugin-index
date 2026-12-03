@@ -26,10 +26,11 @@ export function lastPart(published: string, current: string): Part | null {
   return null
 }
 
-/** 允许调整的版本位，必须高于上一次调整过的位，大版本之后重新放开。 */
+/** 允许调整的版本位，必须高于上一次前进的位；大版本之后先发版把修订号推进。 */
 export function allowedParts(last: Part | null): Part[] {
-  if (last === null || last === 'major') return ['patch', 'minor', 'major']
-  return last === 'patch' ? ['minor', 'major'] : ['major']
+  const order: Part[] = ['patch', 'minor', 'major']
+  if (last === null) return order
+  return order.slice(order.indexOf(last) + 1)
 }
 
 const versionAt = (cwd: string, rev: string): string =>
@@ -94,7 +95,9 @@ export function bump(options: {
   const previous = previousPart(cwd, commit, entries)
   const allowed = allowedParts(previous)
   if (!allowed.includes(part as Part)) {
-    throw Error('上次前进的是 ' + previous + '，这次只能选 ' + allowed.join('、'))
+    throw Error(allowed.length === 0
+      ? '上次前进的是大版本，先发布一个正式版本把修订号推进，再调整版本位'
+      : '上次前进的是 ' + previous + '，这次只能选 ' + allowed.join('、'))
   }
   const base = publishedBase
   const version = bumpVersion(base, part as Part)
