@@ -163,6 +163,39 @@
         "next": "0.1.0-dev.26"
       },
       "icon": "https://raw.githubusercontent.com/over04/dsh-general-enhancements/main/docs/icon.svg"
+    },
+    {
+      "name": "dsh-universal-restart",
+      "title": {
+        "en": "DSH Universal Restart",
+        "zh": "DSH 跨平台重启"
+      },
+      "description": {
+        "en": "Restart from the sidebar with confirmation.",
+        "zh": "从侧栏确认后重启。"
+      },
+      "author": "over04",
+      "repository": {
+        "url": "https://github.com/over04/dsh-universal-restart"
+      },
+      "versions": [
+        {
+          "version": "0.1.0-dev.1",
+          "publishTimestamp": 1796276976,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-universal-restart",
+            "commit": "7a5ab521c78751fd9fa335a5a278e4aecee30e92"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        }
+      ],
+      "icon": "https://raw.githubusercontent.com/over04/dsh-universal-restart/main/docs/icon.svg",
+      "dist-tags": {
+        "next": "0.1.0-dev.1"
+      }
     }
   ]
 }
