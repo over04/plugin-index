@@ -8,8 +8,8 @@
 flowchart LR
     A["推送 dev<br/>运行时文件发生变化"] --> B["dev 构建<br/>X.Y.Z-dev.N"]
     B --> C["dsh-index-dev.json<br/>仅含 dev 构建，保留最近 10 个"]
-    D["在 main 手动运行<br/>选择 alpha、rc 或 stable"] --> E["预览版与正式版<br/>X.Y.Z-tag.N 与 X.Y.Z"]
-    E --> F["dsh-index.json<br/>全部正式版，加最近 3 个 alpha 和 3 个 rc"]
+    D["在 main 手动运行<br/>选择 alpha、rc 或 stable"] --> E["预览版本与正式版本<br/>X.Y.Z-tag.N 与 X.Y.Z"]
+    E --> F["dsh-index.json<br/>全部正式版本，加最近 3 个 alpha 和 3 个 rc"]
     C --> G["DSH 发现"]
     F --> G
 ```
@@ -20,7 +20,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | `X.Y` | 人工维护 | 修改插件 `package.json` 的版本号即开启新版本线 |
 | `Z` | 发布器写入 | 每条版本线自 0 开始，每完成一次发布递增 1 |
-| `N` | 发布器写入 | 同一 Z 内，每次 dev 更新或预览版重发递增 1 |
+| `N` | 发布器写入 | 同一 Z 内，每次 dev 更新或预览版本重发递增 1 |
 
 ```mermaid
 stateDiagram-v2
@@ -34,15 +34,15 @@ stateDiagram-v2
     a --> b: 再次推送 dev
     b --> c: 发布 alpha
     c --> d: 发布 rc
-    d --> e: 发布正式版
+    d --> e: 发布正式版本
     e --> f: Z 递增 1
 ```
 
 | 约束 | 行为 |
 | :--- | :--- |
-| 每个 Z 仅发布一次正式版 | 发布 `0.1.7` 后不可再次发布 `0.1.7` |
-| 同一 Z 可重发预览版 | `0.1.7-alpha.1` 之后为 `-alpha.2`，再为 `-rc.1` |
-| 允许跨级发布 | dev 构建可直接发布为正式版 |
+| 每个 Z 仅发布一次正式版本 | 发布 `0.1.7` 后不可再次发布 `0.1.7` |
+| 同一 Z 可重发预览版本 | `0.1.7-alpha.1` 之后为 `-alpha.2`，再为 `-rc.1` |
+| 允许跨级发布 | dev 构建可直接发布为正式版本 |
 | 运行时文件未变化 | 不产生新版本，不占用版本号 |
 | 缺少对应的 dev 构建 | 拒绝发布 |
 | 修改 `X.Y` | Z 归 0，从 `X.Y.0-dev.1` 重新计数 |
@@ -52,7 +52,7 @@ stateDiagram-v2
 | 文件 | 内容 | 保留策略 | 用途 |
 | :--- | :--- | :--- | :--- |
 | [`dsh-index-dev.json`](../../dsh-index-dev.json) | 仅 dev 构建 | 最近 10 个 | 本机开发使用 |
-| [`dsh-index.json`](../../dsh-index.json) | alpha、rc、正式版 | 全部正式版，加最近 3 个 rc 和 3 个 alpha | 对外分发 |
+| [`dsh-index.json`](../../dsh-index.json) | alpha、rc、正式版本 | 全部正式版本，加最近 3 个 rc 和 3 个 alpha | 对外分发 |
 
 尚未发布过任何版本的插件，主索引保留其最新的 dev 构建，直至首次发布。
 
@@ -107,7 +107,7 @@ jobs:
 | `test` | 否 | 默认 `npm test --if-present`；含浏览器测试的仓库应改为仅运行单元测试的命令 |
 | `DSH_INDEX_SYNC_TOKEN` | 否 | 触发索引同步；未配置时由每 10 分钟运行的定时任务补足 |
 
-## 发布正式版的顺序
+## 发布正式版本的顺序
 
 ```mermaid
 flowchart TD

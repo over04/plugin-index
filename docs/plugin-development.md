@@ -20,7 +20,7 @@
 | 新增功能、修复交互或调整插件入口 | [实现与接入](plugin-development/implementation.md) → [兼容性测试](plugin-development/compatibility.md) |
 | 补测 DSH 版本或第三方插件组合 | [兼容性测试](plugin-development/compatibility.md) |
 | 更新功能介绍、Git 安装、徽章或截图 | [README 维护规则](readme-maintenance.md) |
-| 发布预览、发布稳定版或接入索引 | [发布与索引](plugin-development/publishing.md)，按发布检查表补查所需专题 |
+| 发布预览、发布稳定版本或接入索引 | [发布与索引](plugin-development/publishing.md)，按发布检查表补查所需专题 |
 
 单项任务只读对应页面；同时涉及多个环节时，按任务顺序加载专题。专题中的链接按需打开，不要求从头通读。
 
