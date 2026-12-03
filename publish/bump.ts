@@ -32,13 +32,23 @@ export function allowedParts(last: Part | null): Part[] {
   return last === 'patch' ? ['minor', 'major'] : ['major']
 }
 
-/** 从提交历史里找出上一次手动调整过的版本位。 */
-export function previousPart(cwd: string, commit: string): Part | null {
+const versionAt = (cwd: string, rev: string): string =>
+  (JSON.parse(git(cwd, ['show', rev + ':' + MANIFEST])) as { version: string }).version
+
+const isAncestor = (cwd: string, older: string, newer: string): boolean => {
+  try { git(cwd, ['merge-base', '--is-ancestor', older, newer]); return true } catch { return false }
+}
+
+/**
+ * 上一次让版本号前进的是哪一位。
+ * 手动调整之后没有发过正式版本，就是那次调整的位；否则是发版带来的修订号前进。
+ */
+export function previousPart(cwd: string, commit: string, entries: readonly Entry[]): Part {
   const hash = git(cwd, ['log', '-1', '--format=%H', '--grep', '^Bump the version to ', commit])
-  if (hash === '') return null
-  const before = JSON.parse(git(cwd, ['show', hash + '^:' + MANIFEST])) as { version: string }
-  const after = JSON.parse(git(cwd, ['show', hash + ':' + MANIFEST])) as { version: string }
-  return lastPart(before.version, after.version)
+  if (hash === '') return 'patch'
+  const released = entries.filter((entry) => entry.channel === 'stable').map((entry) => entry.source)
+  if (released.some((source) => isAncestor(cwd, hash, source))) return 'patch'
+  return lastPart(versionAt(cwd, hash + '^'), versionAt(cwd, hash)) ?? 'patch'
 }
 
 /** 按当前已发布的最高版本计算加一后的版本，未发布的位归零。 */
@@ -81,10 +91,10 @@ export function bump(options: {
   const catalog = dist !== '' && git(cwd, ['ls-tree', dist, '--', named]) !== '' ? named : CATALOG
   const entries = dist === '' ? [] : parseCatalog(git(cwd, ['show', dist + ':' + catalog]))
   const publishedBase = highest(entries, manifest.version)
-  const previous = previousPart(cwd, commit)
+  const previous = previousPart(cwd, commit, entries)
   const allowed = allowedParts(previous)
   if (!allowed.includes(part as Part)) {
-    throw Error('上次调整的是 ' + previous + '，这次只能选 ' + allowed.join('、'))
+    throw Error('上次前进的是 ' + previous + '，这次只能选 ' + allowed.join('、'))
   }
   const base = publishedBase
   const version = bumpVersion(base, part as Part)
