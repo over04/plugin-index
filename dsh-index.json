@@ -60,7 +60,7 @@
           }
         }
       ],
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyMDQ3NjMiLz4KICA8cmVjdCB4PSIxOSIgeT0iMTAiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0NCIgcng9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YxZjhmZiIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KICA8cGF0aCBkPSJNMjggMTd2MjVtLTIgNWgxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjFmOGZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0ibTMzIDIzIDUgNC01IDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5ZTdlNiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg=="
+      "icon": "https://raw.githubusercontent.com/over04/dsh-mobile-enhancements/main/docs/icon.svg"
     },
     {
       "name": "dsh-sandbox-escalation-fix",
@@ -105,7 +105,7 @@
       "dist-tags": {
         "latest": "0.2.1"
       },
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiM1MTM1NzgiLz48cGF0aCBkPSJtMzIgMTAgMTcgN3YxNGMwIDEwLTYgMTctMTcgMjMtMTEtNi0xNy0xMy0xNy0yM1YxN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y5ZjBmZiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJtMjQgMzIgNSA1IDExLTEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2JjZmYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+"
+      "icon": "https://raw.githubusercontent.com/over04/dsh-sandbox-escalation-fix/main/docs/icon.svg"
     },
     {
       "name": "dsh-general-enhancements",
@@ -162,7 +162,7 @@
       "dist-tags": {
         "next": "0.1.0-dev.24"
       },
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTU5NGUiLz48cmVjdCB4PSIxMCIgeT0iMTQiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzNyIgcng9IjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U4ZmZmNiIgc3Ryb2tlLXdpZHRoPSIzLjUiLz48cGF0aCBkPSJNMTkgMzloMjZNMTkgMzFoMTdNMzkgMjRoN3Y3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlOGZmZjYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJtMzcgMzMgOC04IiBzdHJva2U9IiNiNGYzY2UiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="
+      "icon": "https://raw.githubusercontent.com/over04/dsh-general-enhancements/main/docs/icon.svg"
     }
   ]
 }
