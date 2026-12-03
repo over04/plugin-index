@@ -11,6 +11,10 @@ on:
         description: 'Comma-separated files that make up the installed plugin'
         type: string
         default: 'lib/index.js,lib/client.js,cordis.patch.yml,package.json,package-lock.json'
+      test:
+        description: 'Command that gates the publish; must finish without a browser'
+        type: string
+        default: 'npm test --if-present'
     secrets:
       DSH_INDEX_SYNC_TOKEN:
         required: false
@@ -31,12 +35,15 @@ jobs:
           node-version: '24'
           cache: npm
       - name: Verify sources and generated files
+        timeout-minutes: 12
+        env:
+          TEST: ${{ inputs.test }}
         run: |
           npm ci
           npm run typecheck --if-present
           npm run build
           git diff --exit-code -- lib/
-          npm test
+          sh -c "$TEST"
       - uses: actions/checkout@v6
         with:
           repository: over04/plugin-index
