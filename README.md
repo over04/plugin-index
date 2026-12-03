@@ -23,14 +23,12 @@ https://raw.githubusercontent.com/over04/plugin-index/main/dsh-index.json
 
 ```mermaid
 flowchart LR
-    D["dev · 运行时文件变更"] --> P["X.Y.Z-dev.N"]
-    M["main · 手动选通道"] --> A["alpha"]
-    M --> R["rc"]
-    M --> S["X.Y.Z 正式版本"]
+    D["推送 dev"] --> P["X.Y.Z-dev.N"]
+    M["手动 release<br/>选通道"] --> A["alpha、rc、正式版本"]
+    M --> S["main 同步到该提交"]
+    B["手动 bump<br/>选版本位"] --> V["新的基线版本"]
     P --> DH["dsh-index-dev.json"]
     A --> MH["dsh-index.json"]
-    R --> MH
-    S --> MH
     DH --> I["DSH 发现"]
     MH --> I
 ```
