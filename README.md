@@ -1,10 +1,13 @@
 # DSH 插件索引
 
-在 **DSH → 插件 → 发现 → 管理索引源** 里填写下面的地址。
+在 **DSH → 插件 → 发现 → 管理索引源** 里填写地址。两个索引可以同时添加，各自独立。
 
-```text
-https://raw.githubusercontent.com/over04/plugin-index/main/dsh-index.json
-```
+| 索引 | 地址 | 内容 |
+| :--- | :--- | :--- |
+| 主索引 | `https://raw.githubusercontent.com/over04/plugin-index/main/dsh-index.json` | alpha、rc、正式版本 |
+| 开发版 | `https://raw.githubusercontent.com/over04/plugin-index/main/dsh-index-dev.json` | 仅 dev 构建，最近 10 个 |
+
+只添加主索引时看不到开发中的构建，只添加开发版时看不到发布版本。
 
 ## 插件
 
