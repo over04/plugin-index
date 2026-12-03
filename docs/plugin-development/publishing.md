@@ -64,7 +64,7 @@ sequenceDiagram
     participant W as publish.yml
     participant D as dist 分支
     participant I as plugin-index
-    R->>W: 调用（channel + runtime）
+    R->>W: 带通道和运行时文件调用
     W->>R: npm ci · typecheck · build · 产物一致 · test
     W->>D: 安装提交 + 目录提交
     W->>I: 触发 sync.yml
@@ -128,8 +128,8 @@ flowchart TD
 flowchart LR
     S["sources.json 新增一项"] --> C1["name = package.json 的 name"]
     S --> C2["repository = over04/仓库名"]
-    S --> C3["title / description：中英各一句"]
-    S --> C4["icon：仓库里 SVG 的 HTTPS 原始链接（可选）"]
+    S --> C3["title 与 description 中英各一句"]
+    S --> C4["icon 填仓库里 SVG 的原始链接"]
 ```
 
 | 字段 | 要求 |

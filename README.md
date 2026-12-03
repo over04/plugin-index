@@ -1,6 +1,6 @@
 # DSH 插件索引
 
-使用 **DSH → 插件 → 发现 → 管理索引源** 添加索引：
+在 **DSH → 插件 → 发现 → 管理索引源** 里填写下面的地址。
 
 ```text
 https://raw.githubusercontent.com/over04/plugin-index/main/dsh-index.json
@@ -42,6 +42,6 @@ flowchart LR
 
 | 组件 | 位置 |
 | :--- | :--- |
-| 发布实现（唯一一份） | [`publish/publish-dsh.ts`](publish/publish-dsh.ts) |
+| 发布实现 | [`publish/publish-dsh.ts`](publish/publish-dsh.ts) |
 | 可复用工作流 | [`.github/workflows/publish.yml`](.github/workflows/publish.yml) |
 | 索引生成 | [`scripts/sync.ts`](scripts/sync.ts) |
