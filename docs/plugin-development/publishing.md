@@ -19,11 +19,13 @@ flowchart TD
 
 ## 三个入口
 
-| 入口 | 触发方式 | 内容来源 | 结果 |
+| 入口 | 工作流文件 | 触发方式 | 结果 |
 | :--- | :--- | :--- | :--- |
-| dev 构建 | 推送 `dev` | 该次提交 | `X.Y.Z-dev.N` |
-| 发布版本 | 手动运行，选通道 | `dev` 的当前提交 | `X.Y.Z-alpha.N`、`X.Y.Z-rc.N`、`X.Y.Z` |
-| 调整版本位 | 手动运行，选版本位 | 当前基线 | 新的基线版本，随后自动构建 |
+| dev 构建 | `dev-build.yml` | 推送 `dev` | `X.Y.Z-dev.N` |
+| 发布版本 | `release.yml` | 在 `main` 手动运行 | `X.Y.Z-alpha.N`、`X.Y.Z-rc.N`、`X.Y.Z` |
+| 调整版本位 | `bump.yml` | 在 `main` 手动运行 | 新的基线版本，随后自动构建 |
+
+三个文件各自独立，手动运行的两份只提供本操作需要的输入。
 
 ## 版本号
 
@@ -90,37 +92,53 @@ dev 构建只做类型检查、构建与产物一致性检查，从推送到发�
 
 ## 插件仓库声明内容
 
-新建插件从 [DSH 插件模板](https://github.com/over04/dsh-plugin-template) 开始，其中的工作流文件可直接使用。
+新建插件从 [DSH 插件模板](https://github.com/over04/dsh-plugin-template) 开始，三个工作流文件可直接使用。
+
+`dev-build.yml`
 
 ```yaml
 on:
   push: { branches: [dev] }
-  workflow_dispatch:
-    inputs:
-      action: { type: choice, options: [release, bump], default: release }
-      channel: { type: choice, options: [alpha, rc, stable], default: alpha }
-      part: { type: choice, options: [patch, minor, major], default: patch }
 jobs:
   build:
-    if: github.event_name == 'push'
     uses: over04/plugin-index/.github/workflows/publish.yml@main
-    with: { channel: dev, runtime: '<安装后实际加载的文件>' }
+    with: { channel: dev, runtime: '<安装后实际加载的文件>', test: '<测试命令>' }
     secrets: inherit
+```
+
+`release.yml`
+
+```yaml
+on:
+  workflow_dispatch:
+    inputs:
+      channel: { type: choice, options: [alpha, rc, stable], default: alpha }
+jobs:
   release:
-    if: inputs.action == 'release'
+    if: github.ref == 'refs/heads/main'
     uses: over04/plugin-index/.github/workflows/publish.yml@main
-    with: { channel: ${{ inputs.channel }}, runtime: '<安装后实际加载的文件>' }
+    with: { channel: ${{ inputs.channel }}, runtime: '<安装后实际加载的文件>', test: '<测试命令>' }
     secrets: inherit
+```
+
+`bump.yml`
+
+```yaml
+on:
+  workflow_dispatch:
+    inputs:
+      part: { type: choice, options: [patch, minor, major], default: patch }
+jobs:
   bump:
-    if: inputs.action == 'bump'
+    if: github.ref == 'refs/heads/main'
     uses: over04/plugin-index/.github/workflows/publish.yml@main
-    with: { part: ${{ inputs.part }}, runtime: '<安装后实际加载的文件>' }
+    with: { part: ${{ inputs.part }}, runtime: '<安装后实际加载的文件>', test: '<测试命令>' }
     secrets: inherit
 ```
 
 | 参数 | 必填 | 说明 |
 | :--- | :--- | :--- |
-| `channel` | 是 | `dev` 生成构建，其余取值生成发布版本 |
+| `channel` | 发布时必填 | `dev` 生成构建，其余取值生成发布版本 |
 | `part` | 否 | 设置时只调整版本位 |
 | `runtime` | 是 | 安装后实际加载的文件，以逗号分隔 |
 | `test` | 否 | 默认 `npm test --if-present`；含浏览器测试的仓库应改为仅运行单元测试的命令 |
