@@ -94,36 +94,6 @@
         }
       ],
       "icon": "https://raw.githubusercontent.com/over04/dsh-general-enhancements/main/docs/icon.svg"
-    },
-    {
-      "name": "dsh-access-gateway",
-      "title": {
-        "en": "DSH Access Gateway",
-        "zh": "DSH 访问网关"
-      },
-      "description": {
-        "en": "Web sharing, mobile pairing, notifications and restart.",
-        "zh": "网页共享、手机配对、通知与重启。"
-      },
-      "author": "over04",
-      "repository": {
-        "url": "https://github.com/over04/dsh-access-gateway"
-      },
-      "versions": [
-        {
-          "version": "0.1.0-dev.16",
-          "publishTimestamp": 1796304043,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-access-gateway",
-            "commit": "62a674989262244c2b2b80379e14a8fad3fc9d3c"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
-          }
-        }
-      ],
-      "icon": "https://raw.githubusercontent.com/over04/dsh-access-gateway/main/docs/icon.svg"
     }
   ]
 }
