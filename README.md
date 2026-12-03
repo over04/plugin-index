@@ -16,7 +16,9 @@ https://raw.githubusercontent.com/over04/plugin-index/main/dsh-index.json
 
 ## 开发与发布
 
-从 **[插件开发规范指南](docs/plugin-development.md)** 开始，查看项目结构、兼容性测试、版本发布和索引接入。
+从 **[插件开发规范](docs/plugin-development.md)** 开始，按任务查阅项目结构、兼容性测试、发布和索引接入。
+
+更新插件文档时，查阅 [README 维护规则](docs/readme-maintenance.md)。
 
 ```mermaid
 flowchart LR
