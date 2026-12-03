@@ -15,6 +15,32 @@ const LOCK = 'package-lock.json'
 export type Part = 'major' | 'minor' | 'patch'
 export const PARTS: readonly Part[] = ['major', 'minor', 'patch']
 
+/** 上一次手动调整过的版本位，没有调整过时返回 null。 */
+export function lastPart(published: string, current: string): Part | null {
+  const base = semver.parse(published)
+  const now = semver.parse(current)
+  if (!base || !now) throw Error('Invalid version: ' + (base ? current : published))
+  if (now.major > base.major) return 'major'
+  if (now.minor > base.minor) return 'minor'
+  if (now.patch > base.patch) return 'patch'
+  return null
+}
+
+/** 允许调整的版本位，必须高于上一次调整过的位，大版本之后重新放开。 */
+export function allowedParts(last: Part | null): Part[] {
+  if (last === null || last === 'major') return ['patch', 'minor', 'major']
+  return last === 'patch' ? ['minor', 'major'] : ['major']
+}
+
+/** 从提交历史里找出上一次手动调整过的版本位。 */
+export function previousPart(cwd: string, commit: string): Part | null {
+  const hash = git(cwd, ['log', '-1', '--format=%H', '--grep', '^Bump the version to ', commit])
+  if (hash === '') return null
+  const before = JSON.parse(git(cwd, ['show', hash + '^:' + MANIFEST])) as { version: string }
+  const after = JSON.parse(git(cwd, ['show', hash + ':' + MANIFEST])) as { version: string }
+  return lastPart(before.version, after.version)
+}
+
 /** 按当前已发布的最高版本计算加一后的版本，未发布的位归零。 */
 export function bumpVersion(base: string, part: Part): string {
   const parsed = semver.parse(base)
@@ -54,7 +80,13 @@ export function bump(options: {
   const named = 'dsh-distributions.' + manifest.name + '.json'
   const catalog = dist !== '' && git(cwd, ['ls-tree', dist, '--', named]) !== '' ? named : CATALOG
   const entries = dist === '' ? [] : parseCatalog(git(cwd, ['show', dist + ':' + catalog]))
-  const base = highest(entries, manifest.version)
+  const publishedBase = highest(entries, manifest.version)
+  const previous = previousPart(cwd, commit)
+  const allowed = allowedParts(previous)
+  if (!allowed.includes(part as Part)) {
+    throw Error('上次调整的是 ' + previous + '，这次只能选 ' + allowed.join('、'))
+  }
+  const base = publishedBase
   const version = bumpVersion(base, part as Part)
   if (manifest.version === version) { log('已经是 ' + version + '，无需调整'); return null }
   if (!semver.gt(version, base)) throw Error('版本号只能前进，当前为 ' + base)
