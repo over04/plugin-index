@@ -180,6 +180,18 @@
       },
       "versions": [
         {
+          "version": "0.1.0-dev.4",
+          "publishTimestamp": 1796284512,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-universal-restart",
+            "commit": "9b287a7f29145833d60976d479df8433aa712f08"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
           "version": "0.1.0-dev.3",
           "publishTimestamp": 1796283378,
           "source": {
@@ -202,23 +214,11 @@
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0"
           }
-        },
-        {
-          "version": "0.1.0-dev.1",
-          "publishTimestamp": 1796276976,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-universal-restart",
-            "commit": "7a5ab521c78751fd9fa335a5a278e4aecee30e92"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
-          }
         }
       ],
       "icon": "https://raw.githubusercontent.com/over04/dsh-universal-restart/main/docs/icon.svg",
       "dist-tags": {
-        "next": "0.1.0-dev.3"
+        "next": "0.1.0-dev.4"
       }
     }
   ]
