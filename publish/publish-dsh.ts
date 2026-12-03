@@ -136,14 +136,14 @@ export function publish(options: {
   } catch { dist = '' }
   const entries = dist === '' ? [] : parseCatalog(git(cwd, ['show', dist + ':' + CATALOG]))
   const version = nextVersion(manifest.version, entries, channel)
-  if (dryRun) { log(version + ' (dry run)'); return { version, source: commit, commit, channel } }
-  // A push that leaves the runtime files untouched publishes nothing.
+  // A dev push that leaves the runtime files untouched publishes nothing; releases are explicit.
   const fingerprint = (target: string): string => git(cwd, ['ls-tree', '-r', target, '--', ...files])
-  const latest = entries.filter((entry) => entry.channel === channel).at(-1)
-  if (latest && fingerprint(latest.source) === fingerprint(commit)) {
+  const latest = entries.filter((entry) => entry.channel === 'dev').at(-1)
+  if (channel === 'dev' && latest && fingerprint(latest.source) === fingerprint(commit)) {
     log('runtime unchanged since ' + latest.version + '; nothing to publish')
     return null
   }
+  if (dryRun) { log(version + ' (dry run)'); return { version, source: commit, commit, channel } }
 
   let release = ''
   const tree = mkdtempSync(join(tmpdir(), 'dsh-publish-'))
