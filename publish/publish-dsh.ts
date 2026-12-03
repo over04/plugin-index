@@ -164,6 +164,9 @@ export function publish(options: {
   if (current !== '' && current !== line && !git(cwd, ['show', '-s', '--format=%B', commit]).includes(LINE_MARKER + line)) {
     throw Error('版本线属于发布流程，请用 line 操作从 ' + current + ' 切到 ' + line)
   }
+  // 同一次提交重复发布时沿用已有版本，重跑不会产生新的预览号。
+  const republished = entries.find((entry) => entry.channel === channel && entry.source === commit)
+  if (republished) { log(republished.version + ' 已发布过该提交，跳过'); return republished }
   const version = nextVersion(baseline, entries, channel)
   // A dev push that leaves the runtime files untouched publishes nothing; releases are explicit.
   const fingerprint = (target: string): string => git(cwd, ['ls-tree', '-r', target, '--', ...files])
