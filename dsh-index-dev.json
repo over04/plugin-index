@@ -21,6 +21,18 @@
       },
       "versions": [
         {
+          "version": "0.1.1-dev.19",
+          "publishTimestamp": 1796403702,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "0043ef4fdc77872b876f3b1660bb75018475b238"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-0 <0.3.0-0"
+          }
+        },
+        {
           "version": "0.1.1-dev.18",
           "publishTimestamp": 1796365294,
           "source": {
@@ -123,18 +135,6 @@
             "type": "git",
             "url": "https://github.com/over04/dsh-mobile-enhancements",
             "commit": "570d960b60f3d74706821246963fa1a7b4ef6b20"
-          },
-          "engines": {
-            "dsh": ">=0.2.0-0 <0.3.0-0"
-          }
-        },
-        {
-          "version": "0.1.1-dev.9",
-          "publishTimestamp": 1796225317,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-mobile-enhancements",
-            "commit": "92de7e5bafbe255d79cbb8ae9538492d0adcb47a"
           },
           "engines": {
             "dsh": ">=0.2.0-0 <0.3.0-0"
@@ -339,6 +339,18 @@
       },
       "versions": [
         {
+          "version": "0.1.0-dev.17",
+          "publishTimestamp": 1796403699,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "3c161d184af720d5b37c6ad1840583ca0a718d04"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        },
+        {
           "version": "0.1.0-dev.16",
           "publishTimestamp": 1796304043,
           "source": {
@@ -441,18 +453,6 @@
             "type": "git",
             "url": "https://github.com/over04/dsh-access-gateway",
             "commit": "9add98fd6e075cfc256c3d98dc8fae375ca81181"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
-          }
-        },
-        {
-          "version": "0.1.0-dev.7",
-          "publishTimestamp": 1796294889,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-access-gateway",
-            "commit": "f0551c35dbb31cbacbec3140e87baf2d750b6144"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0"
