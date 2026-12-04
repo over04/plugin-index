@@ -1,0 +1,10 @@
+{
+  "repository": "over04/plugin-index",
+  "title": {
+    "en": "over04 Plugin Index",
+    "zh": "over04 插件索引"
+  },
+  "allowedOwners": [
+    "over04"
+  ]
+}

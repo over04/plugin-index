@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "sync": "node scripts/sync.ts",
-    "test": "node --test scripts/*.test.ts publish/*.test.ts",
+    "test": "node --test scripts/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

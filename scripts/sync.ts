@@ -1,31 +1,20 @@
 /** Build the two DSH market indexes: dev builds and released versions. */
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import semver from 'semver'
 import { parseMarketIndex } from '@deepseek-ai/dsh-plugin-market-index'
-import { channelOf, parseCatalog, type Channel } from '../publish/publish-dsh.ts'
+import { channelOf, parseCatalog, type Channel } from './catalog.ts'
+import { githubURL, parseIndexConfig, parseSources, rawIndexBase, readIndexJson, type Source } from './index-config.ts'
+export type { Source } from './index-config.ts'
 
 const DEV_FILE = 'dsh-index-dev.json'
 const MAIN_FILE = 'dsh-index.json'
 const CATALOG_REF = 'refs/heads/dist'
 const DEV_LIMIT = 10
 const PREVIEW_LIMIT = 3
-const OID = /^[a-f0-9]{40}$/
-
-export interface Source {
-  readonly name: string
-  readonly repository: string
-  readonly title: { en: string; zh: string }
-  readonly description: { en: string; zh: string }
-  readonly icon?: string
-  readonly legacySeed?: string
-  readonly replaces?: string
-  readonly packageCatalog?: boolean
-}
-
 /** One installable version as the market index defines it. */
 export interface MarketVersion {
   readonly version: string
@@ -50,7 +39,6 @@ export interface MarketFile {
   plugins: MarketPlugin[]
 }
 
-const read = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'))
 const descending = (a: { version: string }, b: { version: string }): number => semver.rcompare(a.version, b.version)
 
 /** Versions one index advertises: every dev build up to the limit, or every release plus recent previews. */
@@ -80,7 +68,14 @@ function git(cwd: string, args: readonly string[]): string {
  */
 export function readDistribution(temp: string, url: string, source: Source, known: readonly MarketVersion[] = []): MarketVersion[] {
   git(temp, ['init', '-q'])
-  git(temp, ['fetch', '--quiet', '--no-tags', '--depth=1', url, CATALOG_REF])
+  try { git(temp, ['fetch', '--quiet', '--no-tags', '--depth=1', url, CATALOG_REF]) }
+  catch (error) {
+    const lookup = spawnSync('git', ['ls-remote', '--exit-code', '--refs', url, CATALOG_REF], {
+      cwd: temp, timeout: 30000, stdio: 'ignore', env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+    })
+    if (lookup.status === 2 && known.length === 0) return [] // Registered before its first distribution.
+    throw error
+  }
   const catalog = source.packageCatalog ? 'dsh-distributions.' + source.name + '.json' : 'dsh-distributions.json'
   if (source.packageCatalog && git(temp, ['ls-tree', 'FETCH_HEAD', '--', catalog]) === '') return []
   const entries = parseCatalog(git(temp, ['show', 'FETCH_HEAD:' + catalog]))
@@ -112,7 +107,7 @@ export function readDistribution(temp: string, url: string, source: Source, know
     return {
       version: entry.version,
       publishTimestamp: Number(git(temp, ['show', '-s', '--format=%ct', commit])),
-      source: { type: 'git' as const, url: 'https://github.com/' + source.repository, commit },
+      source: { type: 'git' as const, url: githubURL(source.repository), commit },
       engines: { dsh: manifest.engines.dsh },
     }
   })
@@ -121,30 +116,64 @@ export function readDistribution(temp: string, url: string, source: Source, know
 function pluginOf(source: Source, versions: readonly MarketVersion[]): MarketPlugin {
   const plugin: MarketPlugin = {
     name: source.name, title: source.title, description: source.description,
-    author: 'over04', repository: { url: 'https://github.com/' + source.repository }, versions: [...versions],
+    author: source.repository.split('/')[0]!, repository: { url: githubURL(source.repository) }, versions: [...versions],
   }
   if (source.icon) plugin.icon = source.icon
   return plugin
 }
 
+export function knownVersions(indexes: readonly MarketFile[], source: Source): MarketVersion[] {
+  const url = githubURL(source.repository).toLowerCase()
+  const normalize = (value: string) => value.toLowerCase().replace(/\.git$/, '')
+  const byVersion = new Map<string, MarketVersion>()
+  for (const file of indexes) {
+    for (const plugin of file.plugins) {
+      if (plugin.name !== source.name || normalize(plugin.repository.url) !== url) continue
+      for (const version of plugin.versions) {
+        if (normalize(version.source.url) !== url) continue
+        const previous = byVersion.get(version.version)
+        if (previous && previous.source.commit !== version.source.commit) {
+          throw Error('Published indexes disagree for ' + source.name + '@' + version.version)
+        }
+        byVersion.set(version.version, version)
+      }
+    }
+  }
+  return [...byVersion.values()]
+}
+
+export function verifySourceConfig() {
+  const config = parseIndexConfig(readIndexJson('index.config.json'))
+  return { config, sources: parseSources(readIndexJson('sources.json'), config) }
+}
+
 export function sync({ dryRun = false } = {}): { dev: MarketFile; main: MarketFile } {
-  const sources = read('sources.json') as Source[]
+  const { config, sources } = verifySourceConfig()
+  const base = rawIndexBase(config)
   const load = (file: string): MarketFile => {
-    try { return read(file) as MarketFile } catch { return { format: 1, title: { en: '', zh: '' }, plugins: [] } }
+    try {
+      const value = readIndexJson(file)
+      parseMarketIndex(value, base + file)
+      return value as MarketFile
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+      return { format: 1, title: config.title, plugins: [] }
+    }
   }
-  const known = [load(MAIN_FILE), load(DEV_FILE)].flatMap((file) => file.plugins).flatMap((plugin) => plugin.versions)
+  const prior = [load(MAIN_FILE), load(DEV_FILE)]
   const files: Record<'dev' | 'main', MarketFile> = {
-    dev: { format: 1, title: { en: 'over04 Plugin Index (dev)', zh: 'over04 插件索引（开发版）' }, plugins: [] },
-    main: { format: 1, title: { en: 'over04 Plugin Index', zh: 'over04 插件索引' }, plugins: [] },
+    dev: { format: 1, title: { en: config.title.en + ' (dev)', zh: config.title.zh + '（开发版）' }, plugins: [] },
+    main: { format: 1, title: config.title, plugins: [] },
   }
-  const temp = mkdtempSync(join(tmpdir(), 'over04-plugin-index-'))
+  const temp = mkdtempSync(join(tmpdir(), 'dsh-plugin-index-'))
   try {
     for (const source of sources) {
-      if (!/^over04\/[A-Za-z0-9_.-]+$/.test(source.repository) || !/^[a-z0-9._-]+$/.test(source.name)) {
-        throw Error('Invalid published source')
+      const url = githubURL(source.repository) + '.git'
+      const entries = readDistribution(mkdtempSync(join(temp, 'plugin-')), url, source, knownVersions(prior, source))
+      if (entries.length === 0) {
+        console.log('pending distribution', source.name)
+        continue
       }
-      const url = 'https://github.com/' + source.repository + '.git'
-      const entries = readDistribution(mkdtempSync(join(temp, 'plugin-')), url, source, known)
       for (const index of ['dev', 'main'] as const) {
         const versions = selectVersions(entries, index)
         if (versions.length === 0) continue
@@ -155,9 +184,10 @@ export function sync({ dryRun = false } = {}): { dev: MarketFile; main: MarketFi
         if (source.replaces) files[index].plugins = files[index].plugins.filter((plugin) => plugin.name !== source.replaces)
       }
     }
-    for (const [name, file] of [[DEV_FILE, files.dev], [MAIN_FILE, files.main]] as const) {
-      parseMarketIndex(file, 'https://raw.githubusercontent.com/over04/plugin-index/main/' + name)
-      if (!dryRun) writeFileSync(name, JSON.stringify(file, null, 2) + '\n')
+    const filesToWrite = [[DEV_FILE, files.dev], [MAIN_FILE, files.main]] as const
+    for (const [name, file] of filesToWrite) parseMarketIndex(file, base + name)
+    if (!dryRun) {
+      for (const [name, file] of filesToWrite) writeFileSync(name, JSON.stringify(file, null, 2) + '\n')
     }
     console.log('DSH indexes validated.')
     return files
@@ -165,5 +195,8 @@ export function sync({ dryRun = false } = {}): { dev: MarketFile; main: MarketFi
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  sync({ dryRun: process.argv.includes('--dry-run') })
+  if (process.argv.includes('--check-sources')) {
+    const { sources } = verifySourceConfig()
+    console.log('Index source configuration validated:', sources.length, 'plugins')
+  } else sync({ dryRun: process.argv.includes('--dry-run') })
 }

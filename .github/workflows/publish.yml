@@ -16,7 +16,7 @@ on:
         type: string
         default: 'lib/index.js,lib/client.js,cordis.patch.yml,package.json,package-lock.json'
       test:
-        description: '无浏览器的测试命令'
+        description: 'alpha、rc、stable 发布前运行的测试命令'
         type: string
         default: 'npm test --if-present'
     secrets:
@@ -27,85 +27,13 @@ permissions:
   contents: write
 
 jobs:
-  bump:
-    if: inputs.part != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: dev
-          fetch-depth: 0
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-      - uses: actions/checkout@v6
-        with:
-          repository: over04/plugin-index
-          ref: main
-          path: .plugin-index
-      - name: Install the publisher
-        run: npm ci --prefix .plugin-index --ignore-scripts
-      - name: Bump the version
-        env:
-          PART: ${{ inputs.part }}
-        run: node .plugin-index/publish/bump.ts --part "$PART"
-      - name: Publish the build for the new version
-        env:
-          RUNTIME: ${{ inputs.runtime }}
-        run: |
-          git fetch --quiet origin dev
-          git checkout --quiet FETCH_HEAD
-          node .plugin-index/publish/publish-dsh.ts --channel dev --runtime "$RUNTIME"
-
-  verify:
-    if: inputs.part == ''
-    uses: over04/plugin-index/.github/workflows/verify.yml@main
-    with:
-      runtime: ${{ inputs.runtime }}
-      # dev 构建只做类型检查与构建，测试留给发布。
-      test: ${{ inputs.channel == 'dev' && '' || inputs.test }}
-
   publish:
-    if: inputs.part == ''
-    needs: verify
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: ${{ needs.verify.outputs.sha }}
-          fetch-depth: 0
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: npm
-      - uses: actions/checkout@v6
-        with:
-          repository: over04/plugin-index
-          ref: main
-          path: .plugin-index
-      - name: Install the publisher
-        run: npm ci --prefix .plugin-index --ignore-scripts
-      - name: Publish
-        env:
-          CHANNEL: ${{ inputs.channel }}
-          RUNTIME: ${{ inputs.runtime }}
-        run: node .plugin-index/publish/publish-dsh.ts --channel "$CHANNEL" --runtime "$RUNTIME"
-      - name: Sync main to the published commit
-        if: inputs.channel != 'dev'
-        run: git push --quiet --force origin HEAD:refs/heads/main
-      - name: Trigger index sync
-        env:
-          INDEX_SYNC_TOKEN: ${{ secrets.DSH_INDEX_SYNC_TOKEN }}
-        run: |
-          if [ -z "$INDEX_SYNC_TOKEN" ]; then
-            echo "::warning::DSH_INDEX_SYNC_TOKEN 未配置，索引由定时任务补足"
-            exit 0
-          fi
-          curl --silent --show-error --fail-with-body --retry 3 --max-time 20 \
-            --header "Authorization: Bearer $INDEX_SYNC_TOKEN" \
-            --header 'Accept: application/vnd.github+json' \
-            --header 'Content-Type: application/json' \
-            --data '{"ref":"main"}' \
-            https://api.github.com/repos/over04/plugin-index/actions/workflows/sync.yml/dispatches
+    uses: over04/dsh-plugin-tools/.github/workflows/publish.yml@main
+    with:
+      index_repository: over04/plugin-index
+      channel: ${{ inputs.channel }}
+      part: ${{ inputs.part }}
+      runtime: ${{ inputs.runtime }}
+      test: ${{ inputs.test }}
+    secrets:
+      DSH_INDEX_SYNC_TOKEN: ${{ secrets.DSH_INDEX_SYNC_TOKEN }}

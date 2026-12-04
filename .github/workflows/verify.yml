@@ -4,16 +4,16 @@ on:
   workflow_call:
     inputs:
       runtime:
-        description: '安装后实际加载的文件，以逗号分隔'
         type: string
         default: 'lib/index.js,lib/client.js,cordis.patch.yml,package.json,package-lock.json'
       test:
-        description: '无浏览器的测试命令；留空时只做类型检查与构建'
         type: string
         default: 'npm test --if-present'
+      release_compat:
+        type: boolean
+        default: false
     outputs:
       sha:
-        description: '被校验的 dev 提交'
         value: ${{ jobs.verify.outputs.sha }}
 
 permissions:
@@ -21,28 +21,8 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    outputs:
-      sha: ${{ steps.source.outputs.sha }}
-    steps:
-      - name: Resolve the dev commit
-        id: source
-        run: echo "sha=$(git ls-remote https://github.com/${{ github.repository }}.git refs/heads/dev | cut -f1)" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v6
-        with:
-          ref: ${{ steps.source.outputs.sha }}
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: npm
-      - name: Typecheck and build
-        timeout-minutes: 12
-        env:
-          TEST: ${{ inputs.test }}
-        run: |
-          npm ci
-          npm run typecheck --if-present
-          npm run build
-          git diff --exit-code -- lib/
-          if [ -n "$TEST" ]; then sh -c "$TEST"; fi
+    uses: over04/dsh-plugin-tools/.github/workflows/verify.yml@main
+    with:
+      runtime: ${{ inputs.runtime }}
+      test: ${{ inputs.test }}
+      release_compat: ${{ inputs.release_compat }}

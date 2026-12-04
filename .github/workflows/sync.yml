@@ -2,7 +2,7 @@ name: Sync DSH plugin index
 on:
   push:
     branches: [main]
-    paths: [sources.json, dsh-index.json, dsh-index-dev.json, scripts/**, publish/**, package.json, package-lock.json, tsconfig.json, .github/workflows/sync.yml]
+    paths: [index.config.json, sources.json, dsh-index.json, dsh-index-dev.json, scripts/**, publish/**, package.json, package-lock.json, tsconfig.json, .github/workflows/sync.yml]
   workflow_dispatch:
   schedule:
     - cron: '3,13,23,33,43,53 * * * *'
