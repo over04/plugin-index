@@ -12,7 +12,7 @@
 | 2 | 把 `package.json` 的 `version` 改为 `0.0.1`，把 `name` 改为新插件名 |
 | 3 | 修改 `cordis.patch.yml` 的 `id` 与 `name` |
 | 4 | 修改两个入口里的 `id` |
-| 5 | 把 `docs/dev/compatibility.md` 整表重填，元信息表按新插件的 `package.json` 与当前提交取值，状态从未测试起 |
+| 5 | 把 `docs/dev/compatibility.md` 整表重填，元信息表按新插件的 `package.json` 与当前提交取值，未实测的平台按插件是否只用 DSH 内部接口记默认通过或不兼容 |
 | 6 | 替换 `LICENSE` 与 `README.md` |
 | 7 | 在索引仓库的 `sources.json` 登记 |
 
