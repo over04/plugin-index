@@ -21,12 +21,12 @@
       },
       "versions": [
         {
-          "version": "0.1.1-dev.17",
-          "publishTimestamp": 1796359474,
+          "version": "0.1.1-dev.18",
+          "publishTimestamp": 1796365294,
           "source": {
             "type": "git",
             "url": "https://github.com/over04/dsh-mobile-enhancements",
-            "commit": "1d637dd88351766b0b5a3564daedc7486aa7ab74"
+            "commit": "808b0d4d70e8f739df4e9d3d06945500babf3eb0"
           },
           "engines": {
             "dsh": ">=0.2.0-0 <0.3.0-0"
