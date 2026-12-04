@@ -8,10 +8,13 @@
 
 | 步骤 | 操作 |
 | :--- | :--- |
-| 1 | 复制仓库并修改 `package.json` 的 `name` |
-| 2 | 修改 `cordis.patch.yml` 的 `id` 与 `name` |
-| 3 | 修改两个入口里的 `id` |
-| 4 | 替换 `LICENSE` 与 `README.md` |
+| 1 | 把模板的仓库替换成新插件自己的仓库，工作树和文件保留，提交历史、分支和 dev 版本从头开始，仓库建好后同时具备 `dev` 与 `main` |
+| 2 | 把 `package.json` 的 `version` 改为 `0.0.1`，把 `name` 改为新插件名 |
+| 3 | 修改 `cordis.patch.yml` 的 `id` 与 `name` |
+| 4 | 修改两个入口里的 `id` |
+| 5 | 把 `docs/dev/compatibility.md` 整表重填，元信息表按新插件的 `package.json` 与当前提交取值，状态从未测试起 |
+| 6 | 替换 `LICENSE` 与 `README.md` |
+| 7 | 在索引仓库的 `sources.json` 登记 |
 
 下面的步骤说明每一部分的来由，从空白仓库开始时可以照做。
 
@@ -26,8 +29,11 @@ dsh-example/
 ├── cordis.patch.yml
 ├── src/
 │   └── index.ts
-└── lib/
-    └── index.js  # 构建生成
+├── lib/
+│   └── index.js  # 构建生成
+├── tests/
+└── docs/dev/
+    └── compatibility.md
 ```
 
 ## 声明入口和工具链
@@ -37,7 +43,7 @@ dsh-example/
 ```json
 {
   "name": "dsh-example",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "type": "module",
   "main": "./lib/index.js",
   "exports": { ".": "./lib/index.js" },
@@ -51,7 +57,7 @@ dsh-example/
 }
 ```
 
-按实际验证结果填写 `engines.dsh`，分别核对目标 RC 和 Alpha 的 SemVer 匹配结果。
+按实际验证结果填写 `engines.dsh`，分别核对目标 RC 和 Alpha 的 SemVer 匹配结果，并让这个范围与 `docs/dev/compatibility.md` 中状态为通过的 DSH 版本一致。
 
 **`tsconfig.json`**
 
