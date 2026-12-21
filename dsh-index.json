@@ -21,15 +21,15 @@
       },
       "versions": [
         {
-          "version": "0.1.1-dev.21",
-          "publishTimestamp": 1797820890,
+          "version": "0.1.1-dev.22",
+          "publishTimestamp": 1797869163,
           "source": {
             "type": "git",
             "url": "https://github.com/over04/dsh-mobile-enhancements",
-            "commit": "a24d9c459afb0a310f901759d8163518c6f35e37"
+            "commit": "1c7f466c10b6df1147fbf01086c5b474cfc31d64"
           },
           "engines": {
-            "dsh": ">=0.2.0-0 <0.3.0-0 || 0.3.0-rc.4"
+            "dsh": ">=0.2.0-0 <=0.3.0-rc.4"
           }
         }
       ],
@@ -93,15 +93,15 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.42",
-          "publishTimestamp": 1797868168,
+          "version": "0.1.0-dev.43",
+          "publishTimestamp": 1797869155,
           "source": {
             "type": "git",
             "url": "https://github.com/over04/dsh-general-enhancements",
-            "commit": "57b36a79a09217542c70b1df2758684da1c77474"
+            "commit": "48f4521619df5afb0ad65790c867be92292ec5de"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0 || 0.3.0-rc.4"
+            "dsh": ">=0.2.2-rc.5 <=0.3.0-rc.4"
           }
         }
       ],
@@ -123,15 +123,15 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.18",
-          "publishTimestamp": 1797820882,
+          "version": "0.1.0-dev.19",
+          "publishTimestamp": 1797869156,
           "source": {
             "type": "git",
             "url": "https://github.com/over04/dsh-access-gateway",
-            "commit": "a65cf871275b6efeed194a10b6776768dc53086c"
+            "commit": "cfb7f32a59576c25151c4115e7ba8512b694ff65"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0 || 0.3.0-rc.4"
+            "dsh": ">=0.2.2-rc.5 <=0.3.0-rc.4"
           }
         }
       ],
@@ -153,15 +153,15 @@
       },
       "versions": [
         {
-          "version": "0.0.1-dev.4",
-          "publishTimestamp": 1797863661,
+          "version": "0.0.1-dev.5",
+          "publishTimestamp": 1797869179,
           "source": {
             "type": "git",
             "url": "https://github.com/over04/dsh-codex-ws",
-            "commit": "e5b942916d9429582a910717845d6502b01bd2d9"
+            "commit": "48dd7a7dc6bf5d41661f391d39a4d6ad818468a4"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0 || 0.3.0-rc.4"
+            "dsh": ">=0.2.2-rc.5 <=0.3.0-rc.4"
           }
         }
       ],
@@ -183,12 +183,12 @@
       },
       "versions": [
         {
-          "version": "0.0.1-dev.1",
-          "publishTimestamp": 1797867921,
+          "version": "0.0.1-dev.2",
+          "publishTimestamp": 1797869160,
           "source": {
             "type": "git",
             "url": "https://github.com/over04/dsh-plugin-event-scripts",
-            "commit": "f3df41897c31478d60006b09ca7f5b4a2b54793a"
+            "commit": "52414ebd8f952b4af8aa23ffda83562a7542db01"
           },
           "engines": {
             "dsh": "0.3.0-rc.4"
