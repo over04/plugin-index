@@ -66,5 +66,18 @@
       "zh": "在对话输入框切换 OpenAI Responses 的 WS、SSE 和 Fast 模式。"
     },
     "icon": "https://raw.githubusercontent.com/over04/dsh-codex-ws/main/docs/icon.svg"
+  },
+  {
+    "name": "dsh-plugin-event-scripts",
+    "repository": "over04/dsh-plugin-event-scripts",
+    "title": {
+      "en": "DSH Event Scripts",
+      "zh": "DSH 事件脚本"
+    },
+    "description": {
+      "en": "The Event Scripts panel in the DSH Web sidebar supports TypeScript editing, event binding and individual script controls.",
+      "zh": "DSH Web 左侧栏的「事件脚本」支持 TypeScript 脚本编辑、事件绑定和独立启停。"
+    },
+    "icon": "https://raw.githubusercontent.com/over04/dsh-plugin-event-scripts/dev/docs/icon.svg"
   }
 ]

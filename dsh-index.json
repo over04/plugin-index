@@ -166,6 +166,36 @@
         }
       ],
       "icon": "https://raw.githubusercontent.com/over04/dsh-codex-ws/main/docs/icon.svg"
+    },
+    {
+      "name": "dsh-plugin-event-scripts",
+      "title": {
+        "en": "DSH Event Scripts",
+        "zh": "DSH 事件脚本"
+      },
+      "description": {
+        "en": "The Event Scripts panel in the DSH Web sidebar supports TypeScript editing, event binding and individual script controls.",
+        "zh": "DSH Web 左侧栏的「事件脚本」支持 TypeScript 脚本编辑、事件绑定和独立启停。"
+      },
+      "author": "over04",
+      "repository": {
+        "url": "https://github.com/over04/dsh-plugin-event-scripts"
+      },
+      "versions": [
+        {
+          "version": "0.0.1-dev.1",
+          "publishTimestamp": 1797867921,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-plugin-event-scripts",
+            "commit": "f3df41897c31478d60006b09ca7f5b4a2b54793a"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.4"
+          }
+        }
+      ],
+      "icon": "https://raw.githubusercontent.com/over04/dsh-plugin-event-scripts/dev/docs/icon.svg"
     }
   ]
 }
