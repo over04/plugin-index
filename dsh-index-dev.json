@@ -480,14 +480,26 @@
         "zh": "Codex WS"
       },
       "description": {
-        "en": "Switch GPT requests between WebSocket and SSE and toggle Fast mode in the DSH composer.",
-        "zh": "在对话输入框切换 GPT 请求的 WS、SSE 和 Fast 模式。"
+        "en": "Switch between WebSocket and SSE and toggle Fast mode for the OpenAI Responses API in the DSH composer.",
+        "zh": "在对话输入框切换 OpenAI Responses 的 WS、SSE 和 Fast 模式。"
       },
       "author": "over04",
       "repository": {
         "url": "https://github.com/over04/dsh-codex-ws"
       },
       "versions": [
+        {
+          "version": "0.0.1-dev.2",
+          "publishTimestamp": 1797858096,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-codex-ws",
+            "commit": "dd573c7adbf7133c9f9c906f156b56b91f5c83f4"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0 || 0.3.0-rc.4"
+          }
+        },
         {
           "version": "0.0.1-dev.1",
           "publishTimestamp": 1797857513,
