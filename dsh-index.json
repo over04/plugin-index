@@ -93,12 +93,12 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.33",
-          "publishTimestamp": 1797830151,
+          "version": "0.1.0-dev.34",
+          "publishTimestamp": 1797832557,
           "source": {
             "type": "git",
             "url": "https://github.com/over04/dsh-general-enhancements",
-            "commit": "cd4feba7b52a5be75db2c97e093a283f7b9452fe"
+            "commit": "2666f60e942e92f0e897790e8aca285ecaff6c35"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0 || 0.3.0-rc.4"
