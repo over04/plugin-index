@@ -579,6 +579,18 @@
       },
       "versions": [
         {
+          "version": "0.0.1-dev.6",
+          "publishTimestamp": 1797875408,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-plugin-event-scripts",
+            "commit": "ca3251f8690e5104967ee3e179925510dc1a1a91"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.4"
+          }
+        },
+        {
           "version": "0.0.1-dev.5",
           "publishTimestamp": 1797873727,
           "source": {
