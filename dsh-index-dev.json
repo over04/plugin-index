@@ -159,6 +159,18 @@
       },
       "versions": [
         {
+          "version": "0.2.2-dev.3",
+          "publishTimestamp": 1797869191,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-sandbox-escalation-fix",
+            "commit": "d2bec8b0e747190d507828ef50c8ff2bd06b2acf"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.3.0-rc.4"
+          }
+        },
+        {
           "version": "0.2.2-dev.2",
           "publishTimestamp": 1797822043,
           "source": {
