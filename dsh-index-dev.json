@@ -513,6 +513,18 @@
       },
       "versions": [
         {
+          "version": "0.0.1-dev.19",
+          "publishTimestamp": 1798039960,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-codex-ws",
+            "commit": "a6329b9e1f15b6005ebc9d7e06309d8bb24eeb8b"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.3.0-rc.4"
+          }
+        },
+        {
           "version": "0.0.1-dev.18",
           "publishTimestamp": 1798036030,
           "source": {
@@ -619,18 +631,6 @@
           "engines": {
             "dsh": ">=0.2.2-rc.5 <=0.3.0-rc.4"
           }
-        },
-        {
-          "version": "0.0.1-dev.9",
-          "publishTimestamp": 1797879393,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-codex-ws",
-            "commit": "07fe3e6be43cd58fbfd399d693c10c9b9cd1b73b"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <=0.3.0-rc.4"
-          }
         }
       ],
       "icon": "https://raw.githubusercontent.com/over04/dsh-codex-ws/main/docs/icon.svg"
@@ -650,6 +650,18 @@
         "url": "https://github.com/over04/dsh-plugin-event-scripts"
       },
       "versions": [
+        {
+          "version": "0.0.1-dev.8",
+          "publishTimestamp": 1798039994,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-plugin-event-scripts",
+            "commit": "9ca593fa5d77c298316fe288d1b5bf4975cfb92e"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.4"
+          }
+        },
         {
           "version": "0.0.1-dev.7",
           "publishTimestamp": 1797910976,
