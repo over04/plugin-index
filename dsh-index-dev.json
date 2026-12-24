@@ -651,6 +651,18 @@
       },
       "versions": [
         {
+          "version": "0.0.1-dev.11",
+          "publishTimestamp": 1798079345,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-plugin-event-scripts",
+            "commit": "1d9560833a60d6f947d65770859c4d6373b28ed7"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.4"
+          }
+        },
+        {
           "version": "0.0.1-dev.10",
           "publishTimestamp": 1798048469,
           "source": {
@@ -753,18 +765,6 @@
             "type": "git",
             "url": "https://github.com/over04/dsh-plugin-event-scripts",
             "commit": "52414ebd8f952b4af8aa23ffda83562a7542db01"
-          },
-          "engines": {
-            "dsh": "0.3.0-rc.4"
-          }
-        },
-        {
-          "version": "0.0.1-dev.1",
-          "publishTimestamp": 1797867921,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-plugin-event-scripts",
-            "commit": "f3df41897c31478d60006b09ca7f5b4a2b54793a"
           },
           "engines": {
             "dsh": "0.3.0-rc.4"
