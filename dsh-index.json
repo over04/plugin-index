@@ -21,15 +21,15 @@
       },
       "versions": [
         {
-          "version": "0.1.1-dev.22",
-          "publishTimestamp": 1797869163,
+          "version": "0.1.1-dev.23",
+          "publishTimestamp": 1798172545,
           "source": {
             "type": "git",
             "url": "https://github.com/over04/dsh-mobile-enhancements",
-            "commit": "1c7f466c10b6df1147fbf01086c5b474cfc31d64"
+            "commit": "137f719e158eef087e70819b9dec0ebc93e2168d"
           },
           "engines": {
-            "dsh": ">=0.2.0-0 <=0.3.0-rc.4"
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.1"
           }
         }
       ],
@@ -183,15 +183,15 @@
       },
       "versions": [
         {
-          "version": "0.0.1-dev.12",
-          "publishTimestamp": 1798087758,
+          "version": "0.0.1-dev.13",
+          "publishTimestamp": 1798172566,
           "source": {
             "type": "git",
             "url": "https://github.com/over04/dsh-plugin-event-scripts",
-            "commit": "c462366f7b269ffe1baa89955a5729aecc213cc7"
+            "commit": "a97507adc5e17039cf2480a68fbbd5c62b6233e8"
           },
           "engines": {
-            "dsh": "0.3.0-rc.4"
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.1"
           }
         }
       ],
