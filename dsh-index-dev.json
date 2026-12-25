@@ -159,6 +159,18 @@
       },
       "versions": [
         {
+          "version": "0.2.2-dev.5",
+          "publishTimestamp": 1798172520,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-sandbox-escalation-fix",
+            "commit": "7dd4412e08135322f400a78a7c94b81b881db7de"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.1"
+          }
+        },
+        {
           "version": "0.2.2-dev.4",
           "publishTimestamp": 1797963494,
           "source": {
@@ -236,6 +248,18 @@
         "url": "https://github.com/over04/dsh-general-enhancements"
       },
       "versions": [
+        {
+          "version": "0.1.0-dev.47",
+          "publishTimestamp": 1798172513,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "d0a550eeb50281bb867b78826d7da63aa7ec2605"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.1"
+          }
+        },
         {
           "version": "0.1.0-dev.46",
           "publishTimestamp": 1798098705,
@@ -343,18 +367,6 @@
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0 || 0.3.0-rc.4"
           }
-        },
-        {
-          "version": "0.1.0-dev.37",
-          "publishTimestamp": 1797839763,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-general-enhancements",
-            "commit": "ca15115aabccf84a36bca6dab8175377d8084a96"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0 || 0.3.0-rc.4"
-          }
         }
       ],
       "icon": "https://raw.githubusercontent.com/over04/dsh-general-enhancements/main/docs/icon.svg"
@@ -374,6 +386,18 @@
         "url": "https://github.com/over04/dsh-access-gateway"
       },
       "versions": [
+        {
+          "version": "0.1.0-dev.20",
+          "publishTimestamp": 1798172495,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "40cf76459adb7e04a5d18e7c97c4e2223a7a2760"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.1"
+          }
+        },
         {
           "version": "0.1.0-dev.19",
           "publishTimestamp": 1797869156,
@@ -481,18 +505,6 @@
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0"
           }
-        },
-        {
-          "version": "0.1.0-dev.10",
-          "publishTimestamp": 1796296690,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-access-gateway",
-            "commit": "1f5426506c4f176bc750bcfe3bdae554357b716a"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
-          }
         }
       ],
       "icon": "https://raw.githubusercontent.com/over04/dsh-access-gateway/main/docs/icon.svg"
@@ -512,6 +524,18 @@
         "url": "https://github.com/over04/dsh-codex-ws"
       },
       "versions": [
+        {
+          "version": "0.0.1-dev.23",
+          "publishTimestamp": 1798172520,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-codex-ws",
+            "commit": "eff148702bfcb49f614e8a589332c99ef60bff85"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.1"
+          }
+        },
         {
           "version": "0.0.1-dev.22",
           "publishTimestamp": 1798104264,
@@ -615,18 +639,6 @@
             "type": "git",
             "url": "https://github.com/over04/dsh-codex-ws",
             "commit": "6d09dd3ecac1c49db69a1d61d2f99a9c30441c14"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <=0.3.0-rc.4"
-          }
-        },
-        {
-          "version": "0.0.1-dev.13",
-          "publishTimestamp": 1797964516,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-codex-ws",
-            "commit": "36ba3ac8272adbaee454aed53d58cbfe2e054613"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <=0.3.0-rc.4"
