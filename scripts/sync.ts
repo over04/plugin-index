@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 import semver from 'semver'
 import { parseMarketIndex } from '@deepseek-ai/dsh-plugin-market-index'
 import { channelOf, parseCatalog, type Channel } from './catalog.ts'
-import { githubURL, parseIndexConfig, parseSources, rawIndexBase, readIndexJson, type Source } from './index-config.ts'
+import { githubURL, newSource, parseIndexConfig, parseSources, rawIndexBase, readIndexJson, type Source } from './index-config.ts'
 export type { Source } from './index-config.ts'
 
 const DEV_FILE = 'dsh-index-dev.json'
@@ -113,6 +113,31 @@ export function readDistribution(temp: string, url: string, source: Source, know
   })
 }
 
+/** Only read data from an install commit already verified by readDistribution. */
+function publishedSource(dir: string, candidate: Source, commit: string): Source {
+  const files = new Set(git(dir, ['ls-tree', '-r', '--name-only', commit, '--', 'locale/en.json', 'locale/zh.json', 'icon.svg', 'docs/icon.svg']).split('\n'))
+  const json = (file: string): unknown => JSON.parse(git(dir, ['show', commit + ':' + file]))
+  const label = (value: unknown) => typeof value === 'string' ? value.trim() : ''
+  const manifest = json('package.json')
+  const description = manifest && typeof manifest === 'object' && 'description' in manifest ? label(manifest.description) : ''
+  function locale(lang: string) {
+    const file = 'locale/' + lang + '.json'
+    const data = files.has(file) ? json(file) : undefined
+    const meta = data && typeof data === 'object' && 'meta' in data ? data.meta : undefined
+    const info = meta && typeof meta === 'object' ? meta : {}
+    return {
+      title: ('title' in info && label(info.title)) || candidate.name,
+      description: ('description' in info && label(info.description)) || description || candidate.name,
+    }
+  }
+  const en = locale('en'), zh = locale('zh')
+  const icon = ['icon.svg', 'docs/icon.svg'].find(file => files.has(file))
+  return {
+    ...candidate, title: { en: en.title, zh: zh.title }, description: { en: en.description, zh: zh.description },
+    ...(icon ? { icon: `https://raw.githubusercontent.com/${candidate.repository}/${commit}/${icon}` } : {}),
+  }
+}
+
 function pluginOf(source: Source, versions: readonly MarketVersion[]): MarketPlugin {
   const plugin: MarketPlugin = {
     name: source.name, title: source.title, description: source.description,
@@ -144,11 +169,14 @@ export function knownVersions(indexes: readonly MarketFile[], source: Source): M
 
 export function verifySourceConfig() {
   const config = parseIndexConfig(readIndexJson('index.config.json'))
-  return { config, sources: parseSources(readIndexJson('sources.json'), config) }
+  const registered = readIndexJson('sources.json')
+  if (!Array.isArray(registered)) throw Error('sources.json must be an array')
+  return { config, sources: parseSources(registered, config), registered }
 }
 
-export function sync({ dryRun = false } = {}): { dev: MarketFile; main: MarketFile } {
-  const { config, sources } = verifySourceConfig()
+export function sync({ dryRun = false, name = '', repository = '' } = {}): { dev: MarketFile; main: MarketFile } {
+  const { config, sources, registered } = verifySourceConfig()
+  const pending = newSource(config, sources, name, repository)
   const base = rawIndexBase(config)
   const load = (file: string): MarketFile => {
     try {
@@ -167,13 +195,17 @@ export function sync({ dryRun = false } = {}): { dev: MarketFile; main: MarketFi
   }
   const temp = mkdtempSync(join(tmpdir(), 'dsh-plugin-index-'))
   try {
-    for (const source of sources) {
-      const url = githubURL(source.repository) + '.git'
-      const entries = readDistribution(mkdtempSync(join(temp, 'plugin-')), url, source, knownVersions(prior, source))
+    for (const row of pending ? [...sources, pending] : sources) {
+      const dir = mkdtempSync(join(temp, 'plugin-'))
+      const url = githubURL(row.repository) + '.git'
+      const entries = readDistribution(dir, url, row, row === pending ? [] : knownVersions(prior, row))
       if (entries.length === 0) {
-        console.log('pending distribution', source.name)
+        if (row === pending) throw Error('No published distribution for ' + row.name)
+        console.log('pending distribution', row.name)
         continue
       }
+      const source = row === pending ? publishedSource(dir, row, entries.at(-1)!.source.commit) : row
+      if (row === pending) registered.push(source)
       for (const index of ['dev', 'main'] as const) {
         const versions = selectVersions(entries, index)
         if (versions.length === 0) continue
@@ -186,7 +218,9 @@ export function sync({ dryRun = false } = {}): { dev: MarketFile; main: MarketFi
     }
     const filesToWrite = [[DEV_FILE, files.dev], [MAIN_FILE, files.main]] as const
     for (const [name, file] of filesToWrite) parseMarketIndex(file, base + name)
+    if (pending) parseSources(registered, config)
     if (!dryRun) {
+      if (pending) writeFileSync('sources.json', JSON.stringify(registered, null, 2) + '\n')
       for (const [name, file] of filesToWrite) writeFileSync(name, JSON.stringify(file, null, 2) + '\n')
     }
     console.log('DSH indexes validated.')
@@ -198,5 +232,5 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   if (process.argv.includes('--check-sources')) {
     const { sources } = verifySourceConfig()
     console.log('Index source configuration validated:', sources.length, 'plugins')
-  } else sync({ dryRun: process.argv.includes('--dry-run') })
+  } else sync({ dryRun: process.argv.includes('--dry-run'), name: process.env.PLUGIN_NAME, repository: process.env.PLUGIN_REPOSITORY })
 }

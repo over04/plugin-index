@@ -78,4 +78,18 @@ export function parseSources(value: unknown, config: IndexConfig): Source[] {
   })
 }
 
+/** A dispatch may add an allowed repository, never change an existing mapping. */
+export function newSource(config: IndexConfig, sources: readonly Source[], name: string, repository: string): Source | undefined {
+  if (!name && !repository) return
+  const label = { en: name, zh: name }
+  const candidate = parseSources([{ name, repository, title: label, description: label }], config)[0]!
+  const sameRepo = (row: Source) => row.repository.toLowerCase() === candidate.repository.toLowerCase()
+  const current = sources.find(row => row.name === name)
+  if (current && sameRepo(current)) return
+  if (current || sources.some(row => sameRepo(row) || row.replaces === name)) {
+    throw Error('Conflicting plugin registration: ' + name + ' (' + repository + ')')
+  }
+  return candidate
+}
+
 export const readIndexJson = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'))
