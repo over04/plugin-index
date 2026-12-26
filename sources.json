@@ -79,5 +79,18 @@
       "zh": "DSH Web 左侧栏的「事件脚本」支持 TypeScript 脚本编辑、事件绑定和独立启停。"
     },
     "icon": "https://raw.githubusercontent.com/over04/dsh-plugin-event-scripts/dev/docs/icon.svg"
+  },
+  {
+    "name": "dsh-nexus",
+    "repository": "over04/dsh-nexus",
+    "title": {
+      "en": "Nexus · Coordinator",
+      "zh": "Nexus · 主代理"
+    },
+    "description": {
+      "en": "Nexus coordinates tasks and delegates them to workers using the selected preset.",
+      "zh": "主代理负责协调，子代理按预设执行任务。"
+    },
+    "icon": "https://raw.githubusercontent.com/over04/dsh-nexus/2a511dd88204b1442982968859dd1baaa4f9eddb/icon.svg"
   }
 ]

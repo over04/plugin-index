@@ -796,6 +796,36 @@
         }
       ],
       "icon": "https://raw.githubusercontent.com/over04/dsh-plugin-event-scripts/dev/docs/icon.svg"
+    },
+    {
+      "name": "dsh-nexus",
+      "title": {
+        "en": "Nexus · Coordinator",
+        "zh": "Nexus · 主代理"
+      },
+      "description": {
+        "en": "Nexus coordinates tasks and delegates them to workers using the selected preset.",
+        "zh": "主代理负责协调，子代理按预设执行任务。"
+      },
+      "author": "over04",
+      "repository": {
+        "url": "https://github.com/over04/dsh-nexus"
+      },
+      "versions": [
+        {
+          "version": "0.0.1-dev.1",
+          "publishTimestamp": 1798286272,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-nexus",
+            "commit": "2a511dd88204b1442982968859dd1baaa4f9eddb"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.2"
+          }
+        }
+      ],
+      "icon": "https://raw.githubusercontent.com/over04/dsh-nexus/2a511dd88204b1442982968859dd1baaa4f9eddb/icon.svg"
     }
   ]
 }
