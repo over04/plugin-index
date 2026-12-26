@@ -21,6 +21,18 @@
       },
       "versions": [
         {
+          "version": "0.1.1-dev.24",
+          "publishTimestamp": 1798281512,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-mobile-enhancements",
+            "commit": "15ac1c082c3d8cdf283e659daa814a1e7f54ca02"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.2"
+          }
+        },
+        {
           "version": "0.1.1-dev.23",
           "publishTimestamp": 1798172545,
           "source": {
@@ -127,18 +139,6 @@
           "engines": {
             "dsh": ">=0.2.0-0 <0.3.0-0"
           }
-        },
-        {
-          "version": "0.1.1-dev.14",
-          "publishTimestamp": 1796319758,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-mobile-enhancements",
-            "commit": "9e32e1d10dae8b12e57c04e236ceba4c76f036c7"
-          },
-          "engines": {
-            "dsh": ">=0.2.0-0 <0.3.0-0"
-          }
         }
       ],
       "icon": "https://raw.githubusercontent.com/over04/dsh-mobile-enhancements/main/docs/icon.svg"
@@ -158,6 +158,18 @@
         "url": "https://github.com/over04/dsh-sandbox-escalation-fix"
       },
       "versions": [
+        {
+          "version": "0.2.2-dev.6",
+          "publishTimestamp": 1798281509,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-sandbox-escalation-fix",
+            "commit": "a66e379a1ef160eb0e7047aaa9241e46a94817d1"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.2"
+          }
+        },
         {
           "version": "0.2.2-dev.5",
           "publishTimestamp": 1798172520,
@@ -248,6 +260,18 @@
         "url": "https://github.com/over04/dsh-general-enhancements"
       },
       "versions": [
+        {
+          "version": "0.1.0-dev.48",
+          "publishTimestamp": 1798281517,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-general-enhancements",
+            "commit": "ca21c57a81f93305741403a36045b3f769db1a84"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.2"
+          }
+        },
         {
           "version": "0.1.0-dev.47",
           "publishTimestamp": 1798172513,
@@ -355,18 +379,6 @@
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0 || 0.3.0-rc.4"
           }
-        },
-        {
-          "version": "0.1.0-dev.38",
-          "publishTimestamp": 1797855332,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-general-enhancements",
-            "commit": "72f4cf2f97382c04f4c990729fe1e11a2bc47cbd"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0 || 0.3.0-rc.4"
-          }
         }
       ],
       "icon": "https://raw.githubusercontent.com/over04/dsh-general-enhancements/main/docs/icon.svg"
@@ -386,6 +398,18 @@
         "url": "https://github.com/over04/dsh-access-gateway"
       },
       "versions": [
+        {
+          "version": "0.1.0-dev.21",
+          "publishTimestamp": 1798281522,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-access-gateway",
+            "commit": "26e170ce56e36a0781b76a4c5ef3aca345410d89"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.2"
+          }
+        },
         {
           "version": "0.1.0-dev.20",
           "publishTimestamp": 1798172495,
@@ -493,18 +517,6 @@
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0"
           }
-        },
-        {
-          "version": "0.1.0-dev.11",
-          "publishTimestamp": 1796297052,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-access-gateway",
-            "commit": "84ff58385fe4e293a96da6df03f403b70c652dcf"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
-          }
         }
       ],
       "icon": "https://raw.githubusercontent.com/over04/dsh-access-gateway/main/docs/icon.svg"
@@ -524,6 +536,18 @@
         "url": "https://github.com/over04/dsh-codex-ws"
       },
       "versions": [
+        {
+          "version": "0.0.1-dev.25",
+          "publishTimestamp": 1798281517,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-codex-ws",
+            "commit": "44873d1294b8ea8351c75a66ea14b6309c35686e"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.2"
+          }
+        },
         {
           "version": "0.0.1-dev.24",
           "publishTimestamp": 1798207647,
@@ -631,18 +655,6 @@
           "engines": {
             "dsh": ">=0.2.2-rc.5 <=0.3.0-rc.4"
           }
-        },
-        {
-          "version": "0.0.1-dev.15",
-          "publishTimestamp": 1797967401,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-codex-ws",
-            "commit": "f59a90a8ef919a44e0bc42f273080e68e5b72531"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <=0.3.0-rc.4"
-          }
         }
       ],
       "icon": "https://raw.githubusercontent.com/over04/dsh-codex-ws/main/docs/icon.svg"
@@ -662,6 +674,18 @@
         "url": "https://github.com/over04/dsh-plugin-event-scripts"
       },
       "versions": [
+        {
+          "version": "0.0.1-dev.14",
+          "publishTimestamp": 1798281530,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-plugin-event-scripts",
+            "commit": "7d176d1ed2e64f937472ba968965197a4b9f1ca7"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.2"
+          }
+        },
         {
           "version": "0.0.1-dev.13",
           "publishTimestamp": 1798172566,
@@ -765,18 +789,6 @@
             "type": "git",
             "url": "https://github.com/over04/dsh-plugin-event-scripts",
             "commit": "6a049bb9fdadab103cd9616e5f0babe196c74a4d"
-          },
-          "engines": {
-            "dsh": "0.3.0-rc.4"
-          }
-        },
-        {
-          "version": "0.0.1-dev.4",
-          "publishTimestamp": 1797871963,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-plugin-event-scripts",
-            "commit": "23848c4aa7dd82cf562bcf6c68b81f9573ba4620"
           },
           "engines": {
             "dsh": "0.3.0-rc.4"
