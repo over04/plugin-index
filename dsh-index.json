@@ -153,12 +153,12 @@
       },
       "versions": [
         {
-          "version": "0.0.1-dev.27",
-          "publishTimestamp": 1798378805,
+          "version": "0.0.1-dev.28",
+          "publishTimestamp": 1798386838,
           "source": {
             "type": "git",
             "url": "https://github.com/over04/dsh-codex-ws",
-            "commit": "f22287a4bc9690b8d6e49d6efc907b3f30472993"
+            "commit": "258c0d932e27de7bbd2915c796b766dd0d9768f1"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.2"
