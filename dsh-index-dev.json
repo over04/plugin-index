@@ -537,6 +537,18 @@
       },
       "versions": [
         {
+          "version": "0.0.1-dev.27",
+          "publishTimestamp": 1798378805,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-codex-ws",
+            "commit": "f22287a4bc9690b8d6e49d6efc907b3f30472993"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.2"
+          }
+        },
+        {
           "version": "0.0.1-dev.26",
           "publishTimestamp": 1798361579,
           "source": {
@@ -639,18 +651,6 @@
             "type": "git",
             "url": "https://github.com/over04/dsh-codex-ws",
             "commit": "d5e6b82e3ea84550af44e801952d48dd98bbec0a"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <=0.3.0-rc.4"
-          }
-        },
-        {
-          "version": "0.0.1-dev.17",
-          "publishTimestamp": 1798027121,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-codex-ws",
-            "commit": "0a6a27d6af29af5bf2cee4ed4787b2ad33a3bb46"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <=0.3.0-rc.4"
