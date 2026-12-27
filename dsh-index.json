@@ -213,12 +213,12 @@
       },
       "versions": [
         {
-          "version": "0.0.1-dev.11",
-          "publishTimestamp": 1798378458,
+          "version": "0.0.1-dev.12",
+          "publishTimestamp": 1798379314,
           "source": {
             "type": "git",
             "url": "https://github.com/over04/dsh-nexus",
-            "commit": "db4867f053565130d743f99c05920f949f602435"
+            "commit": "5e82b93102e8a8c0b54e182c6bd30e1f88b06913"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.2"
