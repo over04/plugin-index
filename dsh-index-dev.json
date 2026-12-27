@@ -813,6 +813,18 @@
       },
       "versions": [
         {
+          "version": "0.0.1-dev.14",
+          "publishTimestamp": 1798385638,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/over04/dsh-nexus",
+            "commit": "8d53b5a129ce526753ab236f05ed6df691c21dec"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.2"
+          }
+        },
+        {
           "version": "0.0.1-dev.13",
           "publishTimestamp": 1798384909,
           "source": {
@@ -915,18 +927,6 @@
             "type": "git",
             "url": "https://github.com/over04/dsh-nexus",
             "commit": "bd919cfebf467a3364632d805ee1950f4649c7d5"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.2"
-          }
-        },
-        {
-          "version": "0.0.1-dev.4",
-          "publishTimestamp": 1798301881,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/over04/dsh-nexus",
-            "commit": "3aac501aaff286bb274c04f01be0270fb955f5ff"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <=0.4.0-alpha.2"
